@@ -1,0 +1,29 @@
+name: iOS Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  release:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint && pnpm typecheck && pnpm test:unit
+      - run: pnpm prebuild --platform ios --no-install
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+      - run: gem install fastlane
+      - name: Blocked when Apple secrets are absent
+        run: test -n "${{ secrets.APPLE_API_KEY }}" || (echo "BLOCKED_EXTERNAL: Apple API key/certificates required" && exit 1)
+      - run: fastlane ios release

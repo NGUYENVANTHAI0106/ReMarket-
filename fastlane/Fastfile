@@ -1,0 +1,21 @@
+default_platform(:android)
+
+platform :android do
+  desc "Build signed release APK and AAB"
+  lane :release do
+    gradle(task: "assembleRelease", project_dir: "android")
+    gradle(task: "bundleRelease", project_dir: "android")
+  end
+end
+
+platform :ios do
+  desc "Build signed release IPA"
+  lane :release do
+    build_app(
+      workspace: "ios/ReMarket.xcworkspace",
+      scheme: "ReMarket",
+      export_method: "app-store",
+      include_bitcode: false
+    )
+  end
+end

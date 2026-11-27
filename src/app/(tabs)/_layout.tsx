@@ -1,0 +1,50 @@
+import { Tabs } from 'expo-router';
+import { useTheme } from 'react-native-paper';
+import { Home, Heart, PlusCircle, MessageSquare, User } from 'lucide-react-native';
+
+export default function TabLayout() {
+  const theme = useTheme();
+
+  return (
+    <Tabs screenOptions={{
+      tabBarActiveTintColor: theme.colors.primary,
+      headerShown: true,
+    }}>
+      <Tabs.Screen
+        name="home"
+        options={{
+          title: 'Home',
+          tabBarIcon: ({ color }) => <Home color={color} size={24} />,
+        }}
+      />
+      <Tabs.Screen
+        name="favorites"
+        options={{
+          title: 'Favorites',
+          tabBarIcon: ({ color }) => <Heart color={color} size={24} />,
+        }}
+      />
+      <Tabs.Screen
+        name="sell"
+        options={{
+          title: 'Sell',
+          tabBarIcon: ({ color }) => <PlusCircle color={color} size={24} />,
+        }}
+      />
+      <Tabs.Screen
+        name="messages"
+        options={{
+          title: 'Messages',
+          tabBarIcon: ({ color }) => <MessageSquare color={color} size={24} />,
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: 'Profile',
+          tabBarIcon: ({ color }) => <User color={color} size={24} />,
+        }}
+      />
+    </Tabs>
+  );
+}

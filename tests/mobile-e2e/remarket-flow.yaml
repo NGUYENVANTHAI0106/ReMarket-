@@ -1,0 +1,10 @@
+appId: com.remarket.app
+---
+- launchApp
+- assertVisible: "ReMarket"
+- tapOn: "Đăng nhập"
+- assertVisible: "Email"
+- tapOn: "Sell"
+- assertVisible: "Đăng tin"
+- tapOn: "Home"
+- assertVisible: "ReMarket"
