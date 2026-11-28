@@ -1,6 +1,6 @@
 import { Redirect } from 'expo-router';
-import { useAuth } from '@/presentation/hooks/useAuth';
 import { View, ActivityIndicator } from 'react-native';
+import { useAuth } from '@/presentation/hooks/useAuth';
 
 export default function Index() {
   const { user, loading } = useAuth();
@@ -13,9 +13,6 @@ export default function Index() {
     );
   }
 
-  if (!user) {
-    return <Redirect href="/auth/sign-in" />;
-  }
-
+  if (!user) return <Redirect href="/(tabs)/home" />;
   return <Redirect href="/(tabs)/home" />;
 }

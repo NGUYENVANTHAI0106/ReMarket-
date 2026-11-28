@@ -21,7 +21,10 @@ export class SupabaseStreamingAIRepository implements AIDescriptionRepository {
     });
 
     if (!response.ok) {
-      throw new Error(response.status === 429 ? 'RATE_LIMITED' : 'SERVER_ERROR');
+      if (response.status === 429) throw new Error('RATE_LIMITED');
+      if (response.status === 404) throw new Error('AI_FUNCTION_UNAVAILABLE');
+      if (response.status === 503) throw new Error('AI_NOT_CONFIGURED');
+      throw new Error('SERVER_ERROR');
     }
     if (!response.body) throw new Error('SERVER_ERROR');
 
@@ -30,19 +33,33 @@ export class SupabaseStreamingAIRepository implements AIDescriptionRepository {
     let buffer = '';
     while (true) {
       const { done, value } = await reader.read();
-      if (done) break;
+      if (done) {
+        buffer += decoder.decode();
+        if (buffer.trim()) {
+          const result = parseSseLine(buffer);
+          if (result?.text) yield result.text;
+        }
+        return;
+      }
       buffer += decoder.decode(value, { stream: true });
       const lines = buffer.split('\n');
       buffer = lines.pop() ?? '';
       for (const line of lines) {
-        if (!line.startsWith('data:')) continue;
-        const payload = line.slice(5).trim();
-        if (!payload) continue;
-        if (payload === '[DONE]') return;
-        const event = JSON.parse(payload) as { type?: string; text?: string; message?: string };
-        if (event.type === 'delta' && event.text) yield event.text;
-        if (event.type === 'error') throw new Error(event.message || 'SERVER_ERROR');
+        const result = parseSseLine(line);
+        if (result?.text) yield result.text;
+        if (result?.done) return;
       }
     }
   }
+}
+
+function parseSseLine(line: string): { done?: boolean; text?: string } | null {
+  if (!line.startsWith('data:')) return null;
+  const payload = line.slice(5).trim();
+  if (!payload) return null;
+  if (payload === '[DONE]') return { done: true };
+  const event = JSON.parse(payload) as { type?: string; text?: string; message?: string };
+  if (event.type === 'error') throw new Error(event.message || 'SERVER_ERROR');
+  if (event.type === 'delta' && event.text) return { text: event.text };
+  return null;
 }

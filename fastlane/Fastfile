@@ -3,8 +3,14 @@ default_platform(:android)
 platform :android do
   desc "Build signed release APK and AAB"
   lane :release do
-    gradle(task: "assembleRelease", project_dir: "android")
-    gradle(task: "bundleRelease", project_dir: "android")
+    signing_properties = {
+      "android.injected.signing.store.file" => File.expand_path(ENV.fetch("ANDROID_KEYSTORE_PATH")),
+      "android.injected.signing.store.password" => ENV.fetch("ANDROID_KEYSTORE_PASSWORD"),
+      "android.injected.signing.key.alias" => ENV.fetch("ANDROID_KEY_ALIAS"),
+      "android.injected.signing.key.password" => ENV.fetch("ANDROID_KEY_PASSWORD")
+    }
+    gradle(task: "assembleRelease", project_dir: "android", properties: signing_properties)
+    gradle(task: "bundleRelease", project_dir: "android", properties: signing_properties)
   end
 end
 

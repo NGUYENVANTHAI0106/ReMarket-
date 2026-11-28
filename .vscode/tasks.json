@@ -1,0 +1,17 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Start ReMarket Web",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"pnpm@9.15.9",
+				"run",
+				"web"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}

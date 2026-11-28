@@ -8,40 +8,41 @@ export default function TabLayout() {
   return (
     <Tabs screenOptions={{
       tabBarActiveTintColor: theme.colors.primary,
-      headerShown: true,
+      tabBarStyle: { display: 'none' },
+      headerShown: false,
     }}>
       <Tabs.Screen
         name="home"
         options={{
-          title: 'Home',
+          title: 'Trang chủ',
           tabBarIcon: ({ color }) => <Home color={color} size={24} />,
         }}
       />
       <Tabs.Screen
         name="favorites"
         options={{
-          title: 'Favorites',
+          title: 'Mục yêu thích',
           tabBarIcon: ({ color }) => <Heart color={color} size={24} />,
         }}
       />
       <Tabs.Screen
         name="sell"
         options={{
-          title: 'Sell',
+          title: 'Bán',
           tabBarIcon: ({ color }) => <PlusCircle color={color} size={24} />,
         }}
       />
       <Tabs.Screen
         name="messages"
         options={{
-          title: 'Messages',
+          title: 'Tin nhắn',
           tabBarIcon: ({ color }) => <MessageSquare color={color} size={24} />,
         }}
       />
       <Tabs.Screen
         name="profile"
         options={{
-          title: 'Profile',
+          title: 'Hồ sơ',
           tabBarIcon: ({ color }) => <User color={color} size={24} />,
         }}
       />

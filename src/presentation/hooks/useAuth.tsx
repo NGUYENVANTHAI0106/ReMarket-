@@ -6,24 +6,26 @@ interface AuthContextType {
   user: User | null;
   loading: boolean;
   signOut: () => Promise<void>;
+  refreshUser: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType>({
   user: null,
   loading: true,
   signOut: async () => {},
+  refreshUser: async () => {},
 });
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
+  const refreshUser = async () => {
+    setUser(await di.getCurrentUserUseCase.execute());
+  };
+
   useEffect(() => {
-    // Initial user check
-    di.getCurrentUserUseCase.execute().then((u) => {
-      setUser(u);
-      setLoading(false);
-    });
+    di.getCurrentUserUseCase.execute().then(setUser).finally(() => setLoading(false));
 
     const unsubscribe = di.authRepository.onAuthStateChange((nextUser) => {
       setUser(nextUser);
@@ -48,7 +50,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, signOut }}>
+    <AuthContext.Provider value={{ user, loading, signOut, refreshUser }}>
       {children}
     </AuthContext.Provider>
   );

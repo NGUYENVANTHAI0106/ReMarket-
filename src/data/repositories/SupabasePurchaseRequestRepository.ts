@@ -1,5 +1,6 @@
 import { supabase } from '@/core/config/supabase';
 import { PurchaseRequest } from '@/domain/request/entities/PurchaseRequest';
+import { SellerRevenue } from '@/domain/request/entities/SellerRevenue';
 import { PurchaseRequestRepository } from '@/domain/request/repositories/PurchaseRequestRepository';
 
 export class SupabasePurchaseRequestRepository implements PurchaseRequestRepository {
@@ -62,6 +63,32 @@ export class SupabasePurchaseRequestRepository implements PurchaseRequestReposit
     const { data, error } = await supabase
       .from('purchase_requests')
       .update({ status: 'completed', updated_at: new Date().toISOString() })
+      .eq('id', requestId)
+      .select('*')
+      .single();
+    if (error) throw error;
+    return this.map(data);
+  }
+
+  async getSellerRevenue(): Promise<SellerRevenue> {
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    if (authError) throw authError;
+    if (!user) throw new Error('UNAUTHENTICATED');
+
+    const { data, error } = await supabase.rpc('get_seller_revenue');
+    if (error) throw error;
+    const summary = Array.isArray(data) ? data[0] : data;
+    if (!summary) throw new Error('REVENUE_RESPONSE_INVALID');
+    return {
+      totalRevenue: Number(summary.total_revenue),
+      soldCount: Number(summary.sold_count),
+    };
+  }
+
+  async cancel(requestId: string): Promise<PurchaseRequest> {
+    const { data, error } = await supabase
+      .from('purchase_requests')
+      .update({ status: 'cancelled', updated_at: new Date().toISOString() })
       .eq('id', requestId)
       .select('*')
       .single();

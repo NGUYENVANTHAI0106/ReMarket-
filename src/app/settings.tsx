@@ -1,28 +1,26 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { SegmentedButtons, Title } from 'react-native-paper';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { HelperText, SegmentedButtons, Title } from 'react-native-paper';
+import { ThemePreference, useAppearance } from '@/presentation/hooks/useAppearance';
 
 export default function SettingsScreen() {
-  const [theme, setTheme] = useState<'system' | 'light' | 'dark'>('system');
+  const { preference, loadError, setPreference } = useAppearance();
+  const [error, setError] = useState('');
 
-  useEffect(() => {
-    AsyncStorage.getItem('remarket-theme').then((saved) => {
-      if (saved === 'light' || saved === 'dark' || saved === 'system') setTheme(saved);
-    });
-  }, []);
-
-  const saveTheme = (value: string) => {
-    const preference = value as 'system' | 'light' | 'dark';
-    setTheme(preference);
-    AsyncStorage.setItem('remarket-theme', preference);
+  const saveTheme = async (value: string) => {
+    setError('');
+    try {
+      await setPreference(value as ThemePreference);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : 'Không thể lưu cài đặt giao diện');
+    }
   };
 
   return (
     <View style={styles.container}>
       <Title>Giao diện</Title>
       <SegmentedButtons
-        value={theme}
+        value={preference}
         onValueChange={saveTheme}
         buttons={[
           { value: 'system', label: 'Theo hệ thống' },
@@ -30,6 +28,8 @@ export default function SettingsScreen() {
           { value: 'dark', label: 'Tối' },
         ]}
       />
+      {loadError ? <HelperText type="error">{loadError}</HelperText> : null}
+      {error ? <HelperText type="error">{error}</HelperText> : null}
     </View>
   );
 }

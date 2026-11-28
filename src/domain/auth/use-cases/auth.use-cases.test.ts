@@ -14,6 +14,8 @@ function repositoryMock(): AuthRepository {
     }),
     resetPassword: vi.fn().mockResolvedValue(undefined),
     updateProfile: vi.fn(),
+    uploadAvatar: vi.fn(),
+    getAvatarUrl: vi.fn(),
     signOut: vi.fn(),
     onAuthStateChange: vi.fn(() => () => {}),
   };

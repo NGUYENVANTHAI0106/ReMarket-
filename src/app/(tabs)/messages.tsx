@@ -4,19 +4,27 @@ import { ActivityIndicator, Card, Text, Title } from 'react-native-paper';
 import { useRouter } from 'expo-router';
 import { di } from '@/core/di/container';
 import { Conversation } from '@/domain/chat/entities/Chat';
+import { useAuth } from '@/presentation/hooks/useAuth';
 
 export default function MessagesScreen() {
   const router = useRouter();
+  const { user, loading: authLoading } = useAuth();
   const [items, setItems] = useState<Conversation[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
   useEffect(() => {
+    if (authLoading) return;
+    if (!user) {
+      router.push('/auth/sign-in');
+      setLoading(false);
+      return;
+    }
     di.chatRepository.listConversations()
       .then(setItems)
       .catch((caught) => setError(caught instanceof Error ? caught.message : 'Không thể tải cuộc trò chuyện'))
       .finally(() => setLoading(false));
-  }, []);
+  }, [authLoading, user, router]);
 
   return (
     <View style={styles.container}>

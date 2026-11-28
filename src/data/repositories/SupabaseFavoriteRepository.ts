@@ -4,21 +4,31 @@ import { FavoriteRepository } from '@/domain/favorite/repositories/FavoriteRepos
 
 export class SupabaseFavoriteRepository implements FavoriteRepository {
   async isFavorite(listingId: string): Promise<boolean> {
-    const { data: userData } = await supabase.auth.getUser();
+    const { data: userData, error: authError } = await supabase.auth.getUser();
+    if (authError) throw authError;
     if (!userData.user) throw new Error('UNAUTHENTICATED');
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('favorites')
       .select('listing_id')
       .eq('user_id', userData.user.id)
       .eq('listing_id', listingId)
       .maybeSingle();
+    if (error) throw error;
     return Boolean(data);
   }
 
   async toggle(listingId: string): Promise<boolean> {
-    const { data: userData } = await supabase.auth.getUser();
+    const { data: userData, error: authError } = await supabase.auth.getUser();
+    if (authError) throw authError;
     if (!userData.user) throw new Error('UNAUTHENTICATED');
-    const active = await this.isFavorite(listingId);
+    const { data: current, error: readError } = await supabase
+      .from('favorites')
+      .select('listing_id')
+      .eq('user_id', userData.user.id)
+      .eq('listing_id', listingId)
+      .maybeSingle();
+    if (readError) throw readError;
+    const active = Boolean(current);
     if (active) {
       const { error } = await supabase.from('favorites').delete()
         .eq('user_id', userData.user.id).eq('listing_id', listingId);
@@ -34,7 +44,8 @@ export class SupabaseFavoriteRepository implements FavoriteRepository {
   }
 
   async list(): Promise<Listing[]> {
-    const { data: userData } = await supabase.auth.getUser();
+    const { data: userData, error: authError } = await supabase.auth.getUser();
+    if (authError) throw authError;
     if (!userData.user) throw new Error('UNAUTHENTICATED');
     const { data, error } = await supabase
       .from('favorites')
