@@ -21,6 +21,8 @@ export class SupabaseStreamingAIRepository implements AIDescriptionRepository {
     });
 
     if (!response.ok) {
+      if (response.status === 401) throw new Error('UNAUTHENTICATED');
+      if (response.status === 502) throw new Error('AI_PROVIDER_ERROR');
       if (response.status === 429) throw new Error('RATE_LIMITED');
       if (response.status === 404) throw new Error('AI_FUNCTION_UNAVAILABLE');
       if (response.status === 503) throw new Error('AI_NOT_CONFIGURED');

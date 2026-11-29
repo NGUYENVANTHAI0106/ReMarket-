@@ -41,16 +41,26 @@ serve(async (req) => {
   if (!keywords || keywords.length > 500) return response('VALIDATION_ERROR', 400);
 
   const providerUrl = Deno.env.get('AI_PROVIDER_BASE_URL');
-  const model = Deno.env.get('AI_MODEL') || 'gemini-3.5-flash-lite';
+  const model = Deno.env.get('AI_MODEL')?.trim();
   const apiKey = Deno.env.get('AI_API_KEY');
   if (!providerUrl || !model || !apiKey) return response('AI_NOT_CONFIGURED', 503);
 
-  const isGemini = providerUrl.includes('generativelanguage.googleapis.com');
+  const endpoint = providerUrl.replace(/\/+$/, '');
+  let isGemini: boolean;
+  try {
+    const url = new URL(endpoint);
+    if (url.protocol !== 'https:') return response('AI_NOT_CONFIGURED', 503);
+    isGemini = url.hostname === 'generativelanguage.googleapis.com';
+  } catch {
+    return response('AI_NOT_CONFIGURED', 503);
+  }
+  const signal = AbortSignal.timeout(45_000);
   let upstream: Response;
   try {
     upstream = isGemini
-      ? await fetch(`${providerUrl}/models/${model}:streamGenerateContent?alt=sse`, {
+      ? await fetch(`${endpoint}/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
         method: 'POST',
+        signal,
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
         body: JSON.stringify({
           systemInstruction: {
@@ -65,8 +75,9 @@ serve(async (req) => {
           generationConfig: { maxOutputTokens: 300 },
         }),
       })
-      : await fetch(`${providerUrl}/chat/completions`, {
+      : await fetch(`${endpoint}/chat/completions`, {
         method: 'POST',
+        signal,
         headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           model,
@@ -80,7 +91,8 @@ serve(async (req) => {
   } catch {
     return response('AI_PROVIDER_ERROR', 502);
   }
-  if (!upstream.ok) return response('AI_PROVIDER_ERROR', 502);
+  if (upstream.status === 429) return response('RATE_LIMITED', 429);
+  if (!upstream.ok || !upstream.body) return response('AI_PROVIDER_ERROR', 502);
 
   const stream = new ReadableStream({
     async start(controller) {
