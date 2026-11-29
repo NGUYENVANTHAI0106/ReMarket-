@@ -40,10 +40,10 @@ describe('SupabaseStreamingAIRepository', () => {
 
     const deltas: string[] = [];
     for await (const delta of new SupabaseStreamingAIRepository().streamSuggestion({
-      keywords: 'used jacket',
+      keywords: '',
       condition: 'good',
       price: 100,
-      highlights: '',
+      imageBase64: '/9j/AA==',
     })) {
       deltas.push(delta);
     }
@@ -51,7 +51,7 @@ describe('SupabaseStreamingAIRepository', () => {
     expect(deltas).toEqual(['Hello', ' world']);
     expect(fetchMock).toHaveBeenCalledWith(
       'https://project.example/functions/v1/ai-listing-suggestion',
-      expect.objectContaining({ method: 'POST' }),
+      expect.objectContaining({ method: 'POST', body: expect.stringContaining('"imageBase64":"/9j/AA=="') }),
     );
   });
 

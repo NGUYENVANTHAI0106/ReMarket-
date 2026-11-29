@@ -21,6 +21,10 @@ export class SupabaseStreamingAIRepository implements AIDescriptionRepository {
     });
 
     if (!response.ok) {
+      if (response.status === 400 || response.status === 422) {
+        const errorCode = await response.text();
+        if (errorCode === 'AI_IMAGE_INVALID' || errorCode === 'AI_IMAGE_UNSUPPORTED') throw new Error(errorCode);
+      }
       if (response.status === 401) throw new Error('UNAUTHENTICATED');
       if (response.status === 502) throw new Error('AI_PROVIDER_ERROR');
       if (response.status === 429) throw new Error('RATE_LIMITED');

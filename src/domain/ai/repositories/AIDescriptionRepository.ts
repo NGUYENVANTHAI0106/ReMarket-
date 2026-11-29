@@ -3,6 +3,7 @@ export interface AISuggestionInput {
   condition: string;
   price: number;
   highlights?: string;
+  imageBase64?: string;
 }
 
 export interface AIDescriptionRepository {
