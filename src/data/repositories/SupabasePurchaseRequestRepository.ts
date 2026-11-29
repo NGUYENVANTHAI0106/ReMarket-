@@ -76,6 +76,7 @@ export class SupabasePurchaseRequestRepository implements PurchaseRequestReposit
     if (!user) throw new Error('UNAUTHENTICATED');
 
     const { data, error } = await supabase.rpc('get_seller_revenue');
+    if (error?.code === 'PGRST202') throw new Error('Máy chủ chưa cập nhật chức năng doanh thu.');
     if (error) throw error;
     const summary = Array.isArray(data) ? data[0] : data;
     if (!summary) throw new Error('REVENUE_RESPONSE_INVALID');

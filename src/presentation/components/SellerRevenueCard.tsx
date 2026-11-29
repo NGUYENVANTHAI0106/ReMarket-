@@ -9,16 +9,16 @@ type SellerRevenueCardProps = {
 
 export function SellerRevenueCard({ revenue, loading, error }: SellerRevenueCardProps) {
   return (
-    <Card>
+    <Card mode="outlined">
       <Card.Title title="Doanh thu bán hàng" />
       <Card.Content style={{ gap: 8 }}>
         {loading ? <ActivityIndicator /> : null}
         {!loading && revenue ? (
           <>
             <Text variant="titleMedium">
-              Tổng doanh thu: {revenue.totalRevenue.toLocaleString('vi-VN')} VNĐ
+              {revenue.totalRevenue.toLocaleString('vi-VN')} ₫
             </Text>
-            <Text>Số đơn đã bán: {revenue.soldCount}</Text>
+            <Text>{revenue.soldCount} đơn đã chốt hoặc hoàn tất</Text>
           </>
         ) : null}
         {error ? <HelperText type="error">{error}</HelperText> : null}

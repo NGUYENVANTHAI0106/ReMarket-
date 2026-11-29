@@ -31,6 +31,11 @@ describe('SupabasePurchaseRequestRepository seller revenue', () => {
     expect(mocks.rpc).toHaveBeenCalledWith('get_seller_revenue');
   });
 
+  it('reports missing hosted revenue migration instead of returning zero', async () => {
+    mocks.rpc.mockResolvedValue({ data: null, error: { code: 'PGRST202' } });
+    await expect(new SupabasePurchaseRequestRepository().getSellerRevenue()).rejects.toThrow('Máy chủ chưa cập nhật chức năng doanh thu.');
+  });
+
   it('requires an authenticated seller before requesting revenue', async () => {
     mocks.getUser.mockResolvedValue({ data: { user: null }, error: null });
 
