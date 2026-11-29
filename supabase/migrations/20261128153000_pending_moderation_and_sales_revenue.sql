@@ -9,12 +9,20 @@ alter table public.listings
 alter table public.purchase_requests
   add column if not exists sale_price numeric(14,0);
 
+-- Adding sale_price locks this table for the transaction. Temporarily pause
+-- the transition trigger while copying prices for previously finalized orders.
+alter table public.purchase_requests
+  disable trigger purchase_request_transition_guard;
+
 update public.purchase_requests pr
 set sale_price = l.price
 from public.listings l
 where l.id = pr.listing_id
   and pr.status in ('accepted', 'completed')
   and pr.sale_price is null;
+
+alter table public.purchase_requests
+  enable trigger purchase_request_transition_guard;
 
 alter table public.purchase_requests
   drop constraint if exists purchase_requests_sale_price_check;
