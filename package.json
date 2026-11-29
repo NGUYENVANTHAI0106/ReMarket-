@@ -17,7 +17,7 @@
     "test:web:e2e": "playwright test",
     "test:mobile:e2e": "maestro test tests/mobile-e2e",
     "test:performance": "vitest run tests/performance",
-    "web:build": "expo export --platform web",
+    "web:build": "expo export --platform web && node scripts/prepare-web-fonts.mjs",
     "web:preview": "serve -s dist -l 4173",
     "arch:check": "dependency-cruiser src --config .dependency-cruiser.js",
     "prebuild": "expo prebuild"

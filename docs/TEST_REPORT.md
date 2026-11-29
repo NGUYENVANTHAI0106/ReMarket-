@@ -71,3 +71,7 @@ P08: replaced Fragment children of Paper Card.Actions with direct conditional Bu
 ### AI product-photo description (2026-11-29)
 
 P07: authenticated Gemini streaming accepts the first newly selected JPEG, PNG or WebP photo (up to 5 MB), with optional text. The listing editor previews an editable description and applies it only when requested. The model is instructed to describe visible condition and disclose details that require inspection. Production HTTP checks identified a laptop and phone from image-only requests. At localhost:8081, Chromium authenticated as the demo seller, uploaded the laptop photo without entering a title, received seven SSE deltas, and applied the Vietnamese suggestion to the description. Lint, typecheck, architecture, 42 Vitest tests, targeted image payload test and Deno check passed. Existing stored photos require adding a new photo to analyze; native image streaming was not exercised.
+
+### Cloudflare icon-font export (2026-11-29)
+
+P09: the first Pages deployment returned the HTML fallback for the MaterialCommunityIcons font. The web export now places referenced fonts under dist/fonts and updates the bundle paths. pnpm web:build passed and Chromium loaded the local exported TrueType font as material-community. The replacement artifact awaits a new deployment on the existing Pages project.
