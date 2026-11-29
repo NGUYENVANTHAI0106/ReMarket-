@@ -5,6 +5,7 @@ import { useRouter } from 'expo-router';
 import { di } from '@/core/di/container';
 import { Conversation } from '@/domain/chat/entities/Chat';
 import { useAuth } from '@/presentation/hooks/useAuth';
+import { MarketplaceHeader } from '@/presentation/components/MarketplaceHeader';
 
 export default function MessagesScreen() {
   const router = useRouter();
@@ -27,7 +28,9 @@ export default function MessagesScreen() {
   }, [authLoading, user, router]);
 
   return (
-    <View style={styles.container}>
+    <View style={styles.screen}>
+      <MarketplaceHeader />
+      <View style={styles.container}>
       <Title>Tin nhắn</Title>
       {loading ? <ActivityIndicator /> : null}
       {error ? <Text>{error}</Text> : null}
@@ -42,11 +45,13 @@ export default function MessagesScreen() {
           </Card>
         )}
       />
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 16 },
+  screen: { flex: 1 },
+  container: { alignSelf: 'center', flex: 1, maxWidth: 1120, padding: 16, width: '100%' },
   list: { gap: 12, paddingVertical: 12 },
 });

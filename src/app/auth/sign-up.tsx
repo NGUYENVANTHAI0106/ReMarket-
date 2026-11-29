@@ -1,5 +1,5 @@
-import { View, StyleSheet } from 'react-native';
-import { TextInput, Button, Title, HelperText } from 'react-native-paper';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { TextInput, Button, Title, HelperText, Text, useTheme } from 'react-native-paper';
 import { useState } from 'react';
 import { useRouter, Link } from 'expo-router';
 import { di } from '@/core/di/container';
@@ -12,6 +12,9 @@ export default function SignUpScreen() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const router = useRouter();
+  const theme = useTheme();
+  const { width } = useWindowDimensions();
+  const desktop = width >= 900;
 
   const handleSignUp = async () => {
     if (!email.trim() || !password || !displayName.trim()) {
@@ -36,7 +39,16 @@ export default function SignUpScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.screen, { backgroundColor: theme.colors.background }]}>
+      {desktop ? (
+        <View style={[styles.brandPanel, { backgroundColor: '#151A63' }]}>
+          <View style={styles.brandLogo}><Text style={styles.brandMark}>R</Text></View>
+          <Text variant="headlineLarge" style={styles.brandTitle}>Tạo tài khoản mới</Text>
+          <Text style={styles.brandCopy}>Bắt đầu mua và bán đồ cũ an toàn trên ReMarket.</Text>
+        </View>
+      ) : null}
+      <View style={styles.formPanel}>
+      <View style={styles.form}>
       <Title style={styles.title}>Tạo tài khoản</Title>
       <TextInput
         label="Tên hiển thị"
@@ -73,27 +85,24 @@ export default function SignUpScreen() {
       <Link href="/auth/sign-in" asChild>
         <Button mode="text">Bạn đã có tài khoản? Đăng nhập</Button>
       </Link>
+      </View>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 20,
-    justifyContent: 'center',
-  },
-  title: {
-    fontSize: 24,
-    marginBottom: 20,
-    textAlign: 'center',
-  },
-  input: {
-    marginBottom: 12,
-  },
-  button: {
-    marginTop: 12,
-  },
+  screen: { flex: 1, flexDirection: 'row' },
+  brandPanel: { flex: 1, justifyContent: 'center', paddingHorizontal: '10%' },
+  brandLogo: { alignItems: 'center', backgroundColor: '#4F46E5', borderRadius: 14, height: 48, justifyContent: 'center', marginBottom: 24, width: 48 },
+  brandMark: { color: '#FFFFFF', fontSize: 26, fontWeight: '900' },
+  brandTitle: { color: '#FFFFFF', fontWeight: '800', maxWidth: 520 },
+  brandCopy: { color: '#CBD5E1', fontSize: 16, lineHeight: 24, marginTop: 12, maxWidth: 480 },
+  formPanel: { alignItems: 'center', flex: 1, justifyContent: 'center', padding: 32 },
+  form: { maxWidth: 420, width: '100%' },
+  title: { fontSize: 28, fontWeight: '800', marginBottom: 20, textAlign: 'center' },
+  input: { marginBottom: 12 },
+  button: { marginTop: 12 },
 });
 
 function getSignUpErrorMessage(error: unknown): string {

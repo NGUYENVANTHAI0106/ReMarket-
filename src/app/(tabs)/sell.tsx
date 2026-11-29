@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
 import { ActivityIndicator } from 'react-native-paper';
+import { StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ListingEditor } from '@/presentation/features/listing/ListingEditor';
 import { useAuth } from '@/presentation/hooks/useAuth';
+import { MarketplaceHeader } from '@/presentation/components/MarketplaceHeader';
 
 export default function SellScreen() {
   const router = useRouter();
@@ -13,9 +15,16 @@ export default function SellScreen() {
 
   if (loading || !user) return <ActivityIndicator style={{ flex: 1 }} />;
   return (
-    <ListingEditor
-      listing={null}
-      onSaved={(saved) => router.replace({ pathname: '/listing/[id]', params: { id: saved.id } })}
-    />
+    <View style={styles.screen}>
+      <MarketplaceHeader />
+      <ListingEditor
+        listing={null}
+        onSaved={(saved) => router.replace({ pathname: '/listing/[id]', params: { id: saved.id } })}
+      />
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  screen: { flex: 1 },
+});

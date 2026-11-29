@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-container": "#eaedff", "surface-tint": "#4d44e3", "primary-fixed": "#e2dfff", "surface-container-low": "#f2f3ff", "surface-bright": "#faf8ff", "on-secondary": "#ffffff", "primary-fixed-dim": "#c3c0ff", "secondary-container": "#6cf8bb", "on-primary-fixed-variant": "#3323cc", "on-surface": "#131b2e", "on-error": "#ffffff", "surface-dim": "#d2d9f4", "secondary": "#006c49", "surface-container-highest": "#dae2fd", "secondary-fixed": "#6ffbbe", "error-container": "#ffdad6", "tertiary": "#00505f", "inverse-surface": "#283044", "primary": "#3525cd", "on-tertiary": "#ffffff", "on-tertiary-fixed-variant": "#004e5c", "on-primary-fixed": "#0f0069", "tertiary-container": "#006a7c", "primary-container": "#4f46e5", "tertiary-fixed": "#acedff", "surface-variant": "#dae2fd", "inverse-on-surface": "#eef0ff", "on-tertiary-fixed": "#001f26", "on-secondary-container": "#00714d", "background": "#faf8ff", "on-secondary-fixed-variant": "#005236", "secondary-fixed-dim": "#4edea3", "surface-container-lowest": "#ffffff", "surface": "#faf8ff", "on-error-container": "#93000a", "outline": "#777587", "on-primary": "#ffffff", "outline-variant": "#c7c4d8", "on-background": "#131b2e", "surface-container-high": "#e2e7ff", "tertiary-fixed-dim": "#4cd7f6", "inverse-primary": "#c3c0ff", "on-primary-container": "#dad7ff", "on-surface-variant": "#464555", "on-secondary-fixed": "#002113", "error": "#ba1a1a", "on-tertiary-container": "#93e8ff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-lg": "1.5rem", "gutter": "1.5rem", "space-md": "1rem", "space-sm": "0.5rem", "margin-mobile": "1rem", "space-xs": "0.25rem", "space-xl": "2.5rem", "gutter-mobile": "1rem", "margin": "2rem" }, "fontFamily": { "body-sm": ["Inter"], "label-sm": ["Inter"], "display-hero": ["Plus Jakarta Sans"], "label-md": ["Inter"], "body-lg": ["Inter"], "display-hero-mobile": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "label-lg": ["Inter"], "headline-lg-mobile": ["Plus Jakarta Sans"], "body-md": ["Inter"] }, "fontSize": { "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }], "display-hero": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "800" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "400" }], "display-hero-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/90 backdrop-blur-xl border-b border-surface-container-high shadow-[0_1px_8px_rgba(15,23,42,0.04)]"><div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-4"><div class="flex items-center gap-3 shrink-0"><a class="flex items-center gap-3 group" data-path="kham-pha" href="#"><img alt="ReMarket Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBevoVcbKDJ5B9hm9RMpeAdT0QZ1efMPyCBSDDIskBk6yXsdvEQLwgTguqRfznTkQ74pIMjOZfXkNz83DXzXrg7ohw0IOHk-8PoBXckX7dMCmjCQO_DQXeEMm-F874Cfr8SLzMCszZYUokpaSojaa2VaDHNg15FAC_gJA2tqgEC9ZFvvl1PVtyKerbcj3zHtR1fvqwfh0f_KJ65S4uWAnxu7fmCLwL_zNj-cxoh3OXeKw"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary font-bold tracking-tight leading-none group-hover:text-primary-container transition-colors">ReMarket</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider scale-90 -ml-1">Re-commerce C2C</span></div></a></div><nav class="hidden xl:flex items-center gap-1.5 p-1 bg-surface-container-low rounded-xl" data-active-classes="bg-primary-container text-on-primary font-semibold rounded-lg shadow-sm"><a class="relative px-3.5 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all flex items-center gap-2" data-path="kham-pha" href="#">Khám phá</a><a class="relative px-3.5 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all flex items-center gap-2" data-path="yeu-thich" href="#">Yêu thích <span class="px-1.5 py-0.5 rounded-full font-label-sm text-label-sm bg-surface-container-highest text-on-surface-variant font-bold">12</span></a><a class="relative px-3.5 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all flex items-center gap-2" data-path="tin-dang-cua-toi" href="#">Tin đăng của tôi <span class="px-1.5 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed font-bold">4</span></a><a class="relative px-3.5 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all flex items-center gap-2" data-path="don-mua-va-yeu-cau" href="#">Đơn mua &amp; Yêu cầu <span class="px-1.5 py-0.5 rounded-full font-label-sm text-label-sm bg-error-container text-on-error-container font-bold">2</span></a><a class="relative px-3.5 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all flex items-center gap-2" data-path="tin-nhan" href="#">Tin nhắn <span class="px-1.5 py-0.5 rounded-full font-label-sm text-label-sm bg-primary text-on-primary font-bold shadow-sm">5</span></a></nav><div class="flex items-center gap-3 shrink-0"><button aria-label="Tìm kiếm sản phẩm" class="hidden md:flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-all" type="button"><span class="material-symbols-outlined text-[20px]">search</span><span class="font-body-sm text-body-sm text-outline hidden lg:inline">Tìm đồ cũ cao cấp...</span><kbd class="hidden lg:inline-flex items-center px-1.5 py-0.5 text-[10px] font-semibold bg-surface-container-lowest text-on-surface-variant rounded border border-outline-variant">⌘K</kbd></button><a class="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg transition-all shadow-[0_2px_8px_rgba(79,70,229,0.25)] hover:shadow-md active:scale-95" data-path="dang-tin-moi" href="#"><span class="material-symbols-outlined text-[20px]">add_circle</span><span>Đăng tin</span></a><button aria-label="Thông báo" class="relative p-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" type="button"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-error rounded-full ring-2 ring-surface-container-lowest"></span></button><div class="h-6 w-[1px] bg-surface-container-high hidden sm:block"></div><div class="flex items-center gap-2.5 pl-1 py-1 pr-2 rounded-full hover:bg-surface-container-low transition-colors cursor-pointer group"><div class="relative"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-secondary-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCL2GBXxzCR6U7QsBS63sHVAjSJA-6XAU2xlvWnBAn9bXCBnVxWrbndCTLnCRSROatAnVrB-VUWxVaGV0t8sBNiFsqhCYwyQxOyUGP5DNGp39Jt8YnR99oWHMnZqVFgOpC5QQ-NDQV9t5y5-e52fxCG42uVApNdfpTQXp816J7jM_fL5w9e7P64APD0FM7KORTFGxDcksye5jtC365rzl_GPGEQYfC7nRZHx99WZDjH"/><span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-secondary rounded-full ring-2 ring-surface-container-lowest"></span></div><div class="hidden xl:flex flex-col text-left"><span class="font-label-md text-label-md text-on-surface font-semibold leading-tight">Quản trị viên ReMarket</span><span class="font-label-sm text-label-sm text-secondary font-medium flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Trực tuyến</span></div><span class="material-symbols-outlined text-outline group-hover:text-on-surface text-[18px] transition-transform">expand_more</span></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-140px)]"><div class="flex flex-col w-full h-[calc(100vh-5rem)] overflow-hidden">
+<!-- Desktop Pro Messenger Shell: 3 Columns Grid -->
+<div class="flex flex-1 w-full max-w-[1600px] mx-auto overflow-hidden px-2 lg:px-6 py-3 gap-3">
+<!-- ==================== CỘT 1: CONVERSATIONS LIST (w-80 -> w-96) ==================== -->
+<aside class="w-80 xl:w-96 flex flex-col shrink-0 bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden">
+<!-- Header Column -->
+<div class="p-4 flex flex-col gap-3 bg-surface-container-low/50">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<h1 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Hộp thoại</h1>
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-primary-container text-on-primary font-bold shadow-sm">3 mới</span>
+</div>
+<button aria-label="Tùy chọn tin nhắn" class="w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+</div>
+<!-- Search Bar -->
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-outline text-[18px]">search</span>
+<input class="w-full h-9 pl-9 pr-8 bg-surface-container-lowest rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all shadow-[0_1px_2px_rgba(15,23,42,0.03)]" placeholder="Tìm người bán, sản phẩm..." type="text"/>
+<kbd class="absolute right-2.5 top-2 px-1.5 py-0.5 text-[9px] font-semibold bg-surface-container text-outline rounded">⌘K</kbd>
+</div>
+<!-- Filter Chips -->
+<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+<button class="px-3 py-1 rounded-full font-label-sm text-label-sm bg-primary text-on-primary font-semibold shadow-xs shrink-0 transition-transform active:scale-95">Tất cả</button>
+<button class="px-3 py-1 rounded-full font-label-sm text-label-sm bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-medium shrink-0 transition-colors">Đang trả giá (2)</button>
+<button class="px-3 py-1 rounded-full font-label-sm text-label-sm bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-medium shrink-0 transition-colors">Chờ phản hồi</button>
+<button class="px-3 py-1 rounded-full font-label-sm text-label-sm bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-medium shrink-0 transition-colors">Đã chốt</button>
+</div>
+</div>
+<!-- Conversations Scroll Feed -->
+<div class="flex-1 overflow-y-auto p-2.5 space-y-1.5">
+<!-- Active Chat Item: Nguyễn Minh Anh -->
+<div class="group relative p-3 rounded-xl bg-surface-container-low transition-all cursor-pointer shadow-sm hover:shadow-md">
+<div class="flex gap-3">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-xl object-cover" data-alt="Young professional Vietnamese male portrait with warm friendly smile, studio lighting with soft indigo backdrop, sharp focus on eyes, ultra-clean aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbv7ALY3z_pHyJQPGZ4C1F-2RksAdDTkE68Oihc6D7iGrgJhOyWHGRda8rlmJVVlOmTmkzheD70UWoZasuECDpot2ISlsp_9a9qR_kP_yQy5K-Ql7g5Q8IcLlVdsdTx4bYzq-YFGcI1M4Mlu6IZprJgzqyq7oxJqlgGvlELRd3_cH3GL8l1gzkf8detyYOfNOZ1FKmnTsU_Kck9topFWKXlJBJ2NTr1WOoUS8ABKVY"/>
+<span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-secondary rounded-full ring-2 ring-surface-container-lowest" title="Đang trực tuyến"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-0.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Nguyễn Minh Anh</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold shrink-0">15:28</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline truncate mb-2">iPhone 13 128GB Xanh • 8.200.000 đ</p>
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-1.5 bg-secondary-fixed/50 px-2 py-0.5 rounded-md">
+<span class="material-symbols-outlined text-on-secondary-fixed text-[14px]">price_change</span>
+<span class="font-label-sm text-label-sm text-on-secondary-fixed font-bold">Đề nghị: 7.900.000 đ</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-primary shrink-0"></span>
+</div>
+</div>
+</div>
+</div>
+<!-- Chat Item 2: Trần Thùy Trang -->
+<div class="p-3 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex gap-3">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-xl object-cover" data-alt="Young Vietnamese female seller smiling warmly, natural daylight cafe background, wearing minimalist modern outfit, clean lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOGvnHjinFRoIY1q9H7kNjUFthKtX36ThOt2O4Cn0vyP7_T9n7F_bDdKSfs9veWwLioK6r3okC2arI7iufc2_6tlTGUc9ciGM15mL_vnJCIGjcWMFt9mg7G4vK8qD6jkNjP-6ICSk_yBgMRo71i17fEnAoXbgODNj0ishZ2QobC55t6QDyMfKlqk-hfBcW4VW27B-dc3c-Fg-UB0xbljSQRcncrLiLrl1ylwcdPCvT"/>
+<span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-outline-variant rounded-full ring-2 ring-surface-container-lowest"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-0.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Trần Thùy Trang</span>
+<span class="font-body-sm text-body-sm text-outline shrink-0">14:15</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline truncate mb-1">Bình giữ nhiệt LocknLock 750ml</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Bạn có ship COD qua bưu cục Viettel không?</p>
+</div>
+</div>
+</div>
+<!-- Chat Item 3: Lê Hoàng Long (Đã chốt giá) -->
+<div class="p-3 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex gap-3">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-xl object-cover" data-alt="Modern tech enthusiast male avatar with glasses, warm gentle lighting, minimalist home office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFUKfR9UnMCjc7LoPyhNEHnAhGCtQZ-P3vGcDzJ5S10T1WDI0hnidO5_eu9-tCksYvi5SoiifvpWiYJp0micYh2gPtX8c0-wyJZH0TXPpeJfTR0gDAGTv8YwuVMqrdW_BM0l7ysftke6uMdzIed7ruRp9ll_PigezLHM898-y8WFtFQ0oM1UdeIbl3nm2fRuw5rAcBXtVDBfLYbd7J6aA6i5UszGagiTh_NYdouam8"/>
+<span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-secondary rounded-full ring-2 ring-surface-container-lowest"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-0.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Lê Hoàng Long</span>
+<span class="font-body-sm text-body-sm text-outline shrink-0">Hôm qua</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline truncate mb-1.5">Dell Latitude 7420 i7 16GB</p>
+<div class="inline-flex items-center gap-1 bg-surface-container px-2 py-0.5 rounded-md">
+<span class="material-symbols-outlined text-secondary text-[14px]">check_circle</span>
+<span class="font-label-sm text-label-sm text-secondary font-bold">Đã chốt: 11.000.000 đ</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Chat Item 4: Đặng Quốc Huy -->
+<div class="p-3 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex gap-3">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-xl object-cover" data-alt="Vietnamese creative designer avatar with stylish headphones around neck, soft sunlight photography, ultra clean backdrop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDzXExvbaW-xcwCWkf8p0CBsHwiO6pYrVQS8TQHInmpRAoFMupHK6YGuhLAgJqUCF1AQeyLVc02q8xlKBP7QRsXHcEM4LmORYGbgSNMmZ9I9UpqeFtrK84f8cRAJk_VVINrdMna5z-3s97PlHo55P0SkgRBjLlojrdSrSkmcRIiGBS1fJD5Lv5VxA7hO_drPrhmJhub7IJooOdv8o2XeEqyVBeyK28NPjGL9fXTtsS"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-0.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Đặng Quốc Huy</span>
+<span class="font-body-sm text-body-sm text-outline shrink-0">2 ngày</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline truncate mb-1">Sony WH-1000XM4 Silver</p>
+<p class="font-body-sm text-body-sm text-outline truncate">Cần thêm ảnh mặt trong đệm tai nghe nhé bạn ơi</p>
+</div>
+</div>
+</div>
+<!-- Chat Item 5: Vũ Bảo Ngọc -->
+<div class="p-3 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex gap-3">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-xl object-cover" data-alt="Young female photographer wearing cozy sweater, bright minimalist interior, warm smile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsX1UD5OAfChqg5-1vUilXOTT4w81YvhF_Gz6ymvXpfIzEPMbRGPrC1C4QBaJi7Mm3Q1Yy3LTXSW3L_PwuP8AXYiR1kQ-KnE51syELlxxbvTEH3id_kbsHV3a4EOUyjhYdxr06S5IMsbdHvWQRhzwQuL58V3Ru9rDIK9rP9rrG-epWhDXh0ergVEi3OxyN-D3Y7gSTT8bDlI7yu6Nmi9azATZGxfymLRIdpzoz-sX_"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1 mb-0.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Vũ Bảo Ngọc</span>
+<span class="font-body-sm text-body-sm text-outline shrink-0">20/03</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline truncate mb-1">Fujifilm X-T30 Body Silver</p>
+<p class="font-body-sm text-body-sm text-outline truncate">Bạn check tin nhắn giúp mình nhé!</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- ==================== CỘT 2: MAIN CHAT & NEGOTIATION STREAM (Flex 1) ==================== -->
+<main class="flex-1 flex flex-col min-w-0 bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden relative">
+<!-- Top Chat Conversation Bar -->
+<div class="h-16 px-4 lg:px-6 flex items-center justify-between bg-surface-container-low/40 shrink-0">
+<div class="flex items-center gap-3 min-w-0">
+<div class="relative shrink-0">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Portrait closeup of professional seller Nguyen Minh Anh with friendly eyes, studio daylight lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCx3E9lpVlTQ9aeyt7hlivkM_ZuTpYkSisVsnEMncDU4WdVgoStis9MEiaF3RBdLnMU_QLiigMG6ZK9AT8OS31OaJqNpqlYygE6UmVmyvrFBiRF_uF3wM7eb0lGJUywmpdGYw1wJRHV6EA_0h2Dxf5Unworb-V0C5cqLDEoh_IKzOubRnQb_QgMCLSoKmvKRiDDYarhyMOk4DFU8yPpSIyQcRqZ4gLkvpNNBJyLNN4P"/>
+<span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-secondary rounded-full ring-2 ring-surface-container-lowest"></span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<h2 class="font-label-lg text-label-lg text-on-surface font-bold truncate">Nguyễn Minh Anh</h2>
+<span class="inline-flex items-center gap-0.5 text-tertiary-container font-label-sm text-label-sm bg-tertiary-fixed px-1.5 py-0.2 rounded font-bold">
+<span class="material-symbols-outlined text-[13px]">star</span> 4.9
+              </span>
+<span class="hidden sm:inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary bg-secondary-fixed/50 px-2 py-0.5 rounded-full font-medium">
+<span class="material-symbols-outlined text-[14px]">verified</span> Đã định danh KYC
+              </span>
+</div>
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-outline">
+<span class="text-secondary font-medium">Đang trực tuyến</span>
+<span>•</span>
+<span class="hidden md:inline">Phản hồi thường sau 10 phút</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Gọi audio" class="w-9 h-9 rounded-lg flex items-center justify-center text-outline hover:text-primary hover:bg-surface-container transition-colors" title="Gọi xác thực sản phẩm">
+<span class="material-symbols-outlined text-[20px]">call</span>
+</button>
+<button aria-label="Xem trang cá nhân" class="w-9 h-9 rounded-lg flex items-center justify-center text-outline hover:text-on-surface hover:bg-surface-container transition-colors" title="Xem hồ sơ uy tín">
+<span class="material-symbols-outlined text-[20px]">account_circle</span>
+</button>
+<button aria-label="Báo cáo vi phạm" class="w-9 h-9 rounded-lg flex items-center justify-center text-outline hover:text-error hover:bg-error-container/40 transition-colors" title="Báo cáo vi phạm">
+<span class="material-symbols-outlined text-[20px]">flag</span>
+</button>
+</div>
+</div>
+<!-- Sticky Context Bar: Active Product -->
+<div class="px-4 lg:px-6 py-2.5 bg-surface-container-low flex items-center justify-between gap-3 shrink-0">
+<div class="flex items-center gap-3 min-w-0">
+<img class="w-10 h-10 rounded-lg object-cover shrink-0 shadow-xs" data-alt="iPhone 13 green color smartphone in pristine condition lying on crisp white desk, studio commercial product photo, subtle reflections" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1bGBpSRLiz_IIqB-BU3BNi2KQICEggFPKgUHF46665gL5mcxTMNCp6OIrxpluIDTE4HGy9sy8bcM8_QiG80mH7Yf9gJeTxmc8R-Nfkhc10hffC-K5gS0A4oxfIY5WS1uXSeB_aP-KlHKoYqFrQI-Fn_4g0WD5YZcR31QHUDj3ibiRvHuxYm4henBvt8DUHnfhtFSdMeCoIovOch8tl2Mr6vVTAay5XwSWgyvC5Qt6"/>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<p class="font-label-lg text-label-lg text-on-surface font-semibold truncate">iPhone 13 128GB Xanh Rừng Rậm (VN/A)</p>
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm bg-surface-container-highest text-on-surface-variant shrink-0 font-medium">Pin 88%</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-primary font-bold">8.200.000 đ</span>
+<span class="font-body-sm text-body-sm text-outline line-through">13.900.000 đ</span>
+<span class="hidden sm:inline font-label-sm text-label-sm text-secondary font-semibold">Cho phép thương lượng</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="hidden sm:flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold transition-colors shadow-xs">
+<span>Chi tiết tin</span>
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+</button>
+<button class="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-sm text-label-sm font-semibold transition-all shadow-xs" id="quickOfferTrigger">
+<span class="material-symbols-outlined text-[16px]">payments</span>
+<span>Trả giá ngay</span>
+</button>
+</div>
+</div>
+<!-- Message History Container -->
+<div class="flex-1 overflow-y-auto p-4 lg:p-6 space-y-4 bg-gradient-to-b from-surface via-surface to-surface-container-lowest/50" id="chatStream">
+<!-- Date Marker -->
+<div class="flex items-center justify-center my-2">
+<span class="px-3 py-1 rounded-full font-label-sm text-label-sm bg-surface-container text-outline font-medium">Hôm nay, 28 Tháng 3</span>
+</div>
+<!-- Escrow Safety Notice Pill -->
+<div class="mx-auto max-w-xl p-3 rounded-xl bg-surface-container-low flex items-start gap-3 shadow-xs">
+<span class="material-symbols-outlined text-secondary text-[22px] shrink-0 mt-0.5">verified_user</span>
+<div class="flex-1 text-left">
+<p class="font-label-sm text-label-sm text-on-surface font-semibold">Lời khuyên giao dịch an toàn từ ReMarket</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Không chuyển cọc trực tiếp ngoài sàn. Luôn sử dụng nút <span class="font-semibold text-primary">"Ký quỹ Escrow"</span> để được ReMarket bảo toàn 100% số tiền trong 48h kiểm tra hàng.
+            </p>
+</div>
+</div>
+<!-- Buyer Message (Outgoing) -->
+<div class="flex justify-end gap-2.5 items-end">
+<div class="flex flex-col items-end max-w-md">
+<div class="p-3.5 rounded-2xl rounded-tr-xs bg-primary text-on-primary shadow-sm">
+<p class="font-body-md text-body-md leading-relaxed">Chào bạn, máy mình pin 88% Face ID dùng bình thường chứ ạ? Máy còn nguyên bản chưa từng thay màn hình đúng không?</p>
+</div>
+<div class="flex items-center gap-1 mt-1 font-label-sm text-label-sm text-outline">
+<span>15:20</span>
+<span class="material-symbols-outlined text-[14px] text-secondary">done_all</span>
+</div>
+</div>
+</div>
+<!-- Seller Message (Incoming) -->
+<div class="flex justify-start gap-2.5 items-start">
+<img class="w-8 h-8 rounded-full object-cover shrink-0 mt-1" data-alt="Nguyen Minh Anh small avatar photo with daylight lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAud-v7Gi9EJKmIqnzd1drFLU9MifEsT1pM9dhtFIZvdnVcggLoav0ubUszy4MwoytZVi_f8Xx0D3FWn9w2nlbjcGCHWQauMh1EqLDtlRsJmlRQcqzMa90QrzXcoU9kTMdnMXddtx6XhXL1KgMvA2zjeGjM2fnk6uxz1yY9KWABfY4fGbjKP0hwpnwQTWrllFovBxiq0Ws3031gTs6FjRWJmaEpP9QALSXq51Rv4--V"/>
+<div class="flex flex-col items-start max-w-md">
+<span class="font-label-sm text-label-sm text-outline mb-1 ml-1">Nguyễn Minh Anh</span>
+<div class="p-3.5 rounded-2xl rounded-tl-xs bg-surface-container-low text-on-surface shadow-xs">
+<p class="font-body-md text-body-md leading-relaxed">
+                Dạ chào bạn! Face ID cực nhạy, màn hình zin đẹp 99% không ám ố phản quang gì nha. Mình dùng ốp dán cường lực từ đầu nên sườn viền không trầy cấn. Có kèm củ sạc Type-C nhanh 20W xịn bọc dù mình tặng kèm luôn!
+              </p>
+</div>
+<span class="font-label-sm text-label-sm text-outline mt-1 ml-1">15:22</span>
+</div>
+</div>
+<!-- Seller Photo Proof Gallery Message -->
+<div class="flex justify-start gap-2.5 items-start">
+<div class="w-8 shrink-0"></div>
+<div class="flex flex-col items-start max-w-lg">
+<div class="grid grid-cols-2 gap-2 p-2 rounded-2xl bg-surface-container-low shadow-xs">
+<div class="relative group overflow-hidden rounded-xl">
+<img class="w-48 h-36 object-cover hover:scale-105 transition-transform duration-300 cursor-pointer" data-alt="Macro closeup of iPhone 13 smartphone camera lenses and brushed aluminum edges showing mint flawless condition, neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuU1MvKSHYWenOidBAQGHxcNhVZHuAYbq039-jMZWCIjG4ESKnOkBB93VCLPg2mrqPN0kwnwvnWA-VCp2sSp0Vye_akrHATytwSnBrmJOkoBzA6zXbhJJ8YERRwMebaXMonvINkRuz4Jlu154K-taVO6KxEJpjfFw6_YBWlL12MjxLuPMtmcn8Pg0wSNMzmAqh3TU0LZzMqqFw-lkajmq2YDrb2McycbdnyzrewKXo"/>
+<span class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded-md bg-inverse-surface/80 text-inverse-on-surface font-label-sm text-label-sm backdrop-blur-sm">Cụm Camera Zin</span>
+</div>
+<div class="relative group overflow-hidden rounded-xl">
+<img class="w-48 h-36 object-cover hover:scale-105 transition-transform duration-300 cursor-pointer" data-alt="Crisp photo of iPhone 13 battery health settings screen clearly displaying 88 percent capacity, high detail sharp digital photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQPLDy7N90xOYZAT-ry-OMCKQ3EEMKGYUJwlzgROvVWBMMwykwNTVdPQ1ZV8TEv9GyRE52a5pD_HFyRamwzi_SEfzNUS5ip6G4NTGEfSEI97Ne2NWxhXvEZit9nT3ZY-k8xPVkDQO3ukvws2V-bb3jCc5aG__HN6t5xNlanu7ComPEs-jKU2RhW_mst-UYS10hR4r7JRp3p7WfsCiHbhv_sr9C_5DUxGwwKQdTW_AW"/>
+<span class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded-md bg-inverse-surface/80 text-inverse-on-surface font-label-sm text-label-sm backdrop-blur-sm">Dung lượng Pin 88%</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-outline mt-1 ml-1">15:23</span>
+</div>
+</div>
+<!-- INTERACTIVE OFFER CARD (The Core Negotiation Element) -->
+<div class="flex justify-center my-3">
+<div class="w-full max-w-lg rounded-2xl bg-surface-container-lowest shadow-md p-5 relative overflow-hidden transition-all hover:shadow-lg">
+<!-- Decorative Accent Top Stripe -->
+<div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-primary via-primary-container to-secondary"></div>
+<div class="flex items-start justify-between gap-3 mb-4">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center text-primary shadow-xs">
+<span class="material-symbols-outlined text-[24px]">handshake</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Phiếu Đề Xuất Trả Giá</h3>
+<p class="font-body-sm text-body-sm text-outline">Được khởi tạo bởi người mua • Hiệu lực 24 giờ</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed font-bold shrink-0">
+                Chờ phản hồi
+              </span>
+</div>
+<!-- Price Comparison Grid -->
+<div class="grid grid-cols-2 gap-3 p-3.5 rounded-xl bg-surface-container-low mb-4">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Giá niêm yết</span>
+<span class="font-headline-sm text-headline-sm text-outline line-through font-semibold">8.200.000 đ</span>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider">Mức giá đề xuất</span>
+<div class="flex items-baseline justify-end gap-1">
+<span class="font-headline-md text-headline-md text-primary font-extrabold tracking-tight">7.900.000</span>
+<span class="font-label-md text-label-md text-primary font-bold">đ</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Tiết kiệm 300.000 đ (-3.6%)</span>
+</div>
+</div>
+<!-- Seller response simulation block -->
+<div class="flex items-center justify-between gap-2 pt-1">
+<div class="text-left font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">verified</span>
+<span>Giá đã bao gồm bảo hành ReMarket 30 ngày</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold transition-colors">
+                  Đổi giá khác
+                </button>
+<button class="px-4 py-1.5 rounded-lg bg-secondary hover:bg-secondary/90 text-on-secondary font-label-sm text-label-sm font-bold shadow-xs transition-all active:scale-95 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">check</span>
+<span>Chốt giá này</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Latest Message from Seller -->
+<div class="flex justify-start gap-2.5 items-start">
+<img class="w-8 h-8 rounded-full object-cover shrink-0 mt-1" data-alt="Nguyen Minh Anh seller profile thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBc065_q0NK410P3Xu8rErNTmMjP9gxWjjs19LiGaznpHDEll4UoxFI9BVTdFvDnSV_jIKRK2bmAreqamrJJlk8_GjFgk3Z6C7vdCQKZeH8aA94iiUQiDp39SoNtHFgG0UNT-F3U4TfCj3m9uwpGW-ILIWSzr41jiAAN1ZAOY8c0s7atyPwxpi8FzV6Ku8tZmnkQPzHUgOS9DbjzKcbasMMX9EvFkB2B4q5zvUvlcFd"/>
+<div class="flex flex-col items-start max-w-md">
+<span class="font-label-sm text-label-sm text-outline mb-1 ml-1">Nguyễn Minh Anh</span>
+<div class="p-3.5 rounded-2xl rounded-tl-xs bg-surface-container-low text-on-surface shadow-xs">
+<p class="font-body-md text-body-md leading-relaxed font-medium">
+                Nếu bạn qua Quận 1 lấy trực tiếp thì mình chốt giá <span class="text-primary font-bold">7.900.000 đ</span> luôn nhé! Chiều nay sau 17h mình có nhà tại Nguyễn Trãi. Hoặc bạn bấm nút Đặt đơn Ký Quỹ ở bên phải để shipper ReMarket giao tận nơi nha! 🤝
+              </p>
+</div>
+<span class="font-label-sm text-label-sm text-outline mt-1 ml-1">15:26</span>
+</div>
+</div>
+</div>
+<!-- Quick Action Toolbar -->
+<div class="px-4 py-2 bg-surface-container-low/60 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
+<span class="font-label-sm text-label-sm text-outline shrink-0 mr-1">Thao tác nhanh:</span>
+<button class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-sm text-label-sm font-medium transition-colors shadow-xs shrink-0">
+<span class="material-symbols-outlined text-primary text-[16px]">request_quote</span>
+<span>💰 Trả giá nhanh</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-sm text-label-sm font-medium transition-colors shadow-xs shrink-0">
+<span class="material-symbols-outlined text-tertiary text-[16px]">photo_camera</span>
+<span>Xin ảnh góc khác</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-sm text-label-sm font-medium transition-colors shadow-xs shrink-0">
+<span class="material-symbols-outlined text-secondary text-[16px]">location_on</span>
+<span>📍 Địa điểm hẹn gặp</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed/60 hover:bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-bold transition-colors shadow-xs shrink-0">
+<span class="material-symbols-outlined text-secondary text-[16px]">shield_with_heart</span>
+<span>Tạo đơn Escrow</span>
+</button>
+</div>
+<!-- Main Input Composer -->
+<div class="p-3 lg:p-4 bg-surface-container-lowest shrink-0">
+<div class="flex items-end gap-2 bg-surface-container-low rounded-2xl p-2 focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+<div class="flex items-center gap-1 pb-1 shrink-0">
+<button aria-label="Đính kèm tệp hoặc ảnh" class="w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">add_photo_alternate</span>
+</button>
+<button aria-label="Chèn biểu tượng cảm xúc" class="w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">sentiment_satisfied</span>
+</button>
+</div>
+<textarea class="flex-1 bg-transparent max-h-28 py-2 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none resize-none" id="chatInputField" placeholder="Nhập tin nhắn đàm phán hoặc đặt câu hỏi về máy..." rows="1" style="height: 40px;"></textarea>
+<button class="h-10 px-5 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg font-bold flex items-center justify-center gap-1.5 transition-all shadow-[0_2px_8px_rgba(79,70,229,0.3)] active:scale-95 shrink-0" id="sendBtn">
+<span>Gửi</span>
+<span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+</div>
+</main>
+<!-- ==================== CỘT 3: DEAL & SAFETY SUMMARY (w-80 / w-96) ==================== -->
+<aside class="hidden xl:flex w-80 2xl:w-96 flex-col shrink-0 bg-surface-container-lowest rounded-2xl shadow-sm overflow-y-auto p-4 space-y-4">
+<!-- Section Title -->
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Chi tiết giao dịch</h2>
+<span class="px-2 py-0.5 rounded font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed font-bold">Khả dụng</span>
+</div>
+<!-- Product Showcase Hero Card -->
+<div class="rounded-xl overflow-hidden bg-surface-container-low shadow-xs">
+<div class="relative w-full h-44 overflow-hidden group">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Editorial crisp photography of iPhone 13 128GB green smartphone on wooden podium with warm ambient daylight, 8k resolution, minimalist commercial photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUwRCHgQkuylnS2YC6B_NytZKUzzrCFkV4QjJt_l8RX3lRLyYETsg3nJ2Kffkd7mER_0yBDjo8dAt_5kVYN-gszYC0s97bzFpOAzHVdsz8Qmhvgpy2mSk6KG-kl3SqUQhR5A6wSu_Qd4CHMY4ABV0vh09hXxl6s9O92xFuIdKz5bYLC3hudJeGsv_okYj9mPJHtMt54SvxhjL_7_Xs8OTLf4RTPSabuXsnApzzbkLF"/>
+<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-surface-container-lowest/90 backdrop-blur-md text-on-surface font-semibold shadow-xs">
+            Chính hãng VN/A
+          </span>
+<span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md font-label-sm text-label-sm bg-inverse-surface/80 text-inverse-on-surface backdrop-blur-sm">
+            4 ảnh thực tế
+          </span>
+</div>
+<div class="p-3.5 space-y-2.5">
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface font-bold leading-snug">iPhone 13 128GB - Xanh Rừng Rậm (Green)</h3>
+<p class="font-body-sm text-body-sm text-outline flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[16px]">location_on</span> Phường Bến Nghé, Quận 1, TP.HCM
+            </p>
+</div>
+<!-- Quick Spec Tags -->
+<div class="grid grid-cols-2 gap-2 pt-1 font-body-sm text-body-sm">
+<div class="bg-surface-container-lowest p-2 rounded-lg">
+<span class="text-outline text-[11px] block">Ngoại hình</span>
+<span class="font-semibold text-on-surface">Đẹp 98% (Không cấn)</span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded-lg">
+<span class="text-outline text-[11px] block">Pin thực tế</span>
+<span class="font-semibold text-secondary">88% (Zin hãng)</span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded-lg">
+<span class="text-outline text-[11px] block">Phụ kiện kèm</span>
+<span class="font-semibold text-on-surface">Sạc nhanh 20W + Ốp</span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded-lg">
+<span class="text-outline text-[11px] block">Hạn bảo hành</span>
+<span class="font-semibold text-primary">Bảo hành sàn 30N</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Price Breakdown Widget -->
+<div class="p-3.5 rounded-xl bg-surface-container-low space-y-2 shadow-xs">
+<div class="flex items-center justify-between text-body-sm font-body-sm text-outline">
+<span>Giá gốc niêm yết:</span>
+<span class="line-through">8.200.000 đ</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm text-secondary font-medium">
+<span>Mức giảm đã chốt:</span>
+<span>-300.000 đ</span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm text-outline">
+<span>Phí bảo chứng Escrow (48h):</span>
+<span class="text-secondary font-bold">Miễn phí 0 đ</span>
+</div>
+<div class="pt-2 flex items-center justify-between border-t border-surface-container-high/60">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Thành tiền thanh toán:</span>
+<span class="font-headline-sm text-headline-sm text-primary font-extrabold">7.900.000 đ</span>
+</div>
+</div>
+<!-- Escrow Guarantee Box -->
+<div class="p-4 rounded-xl bg-surface-container-high relative overflow-hidden">
+<div class="flex items-start gap-3">
+<div class="w-9 h-9 rounded-xl bg-secondary flex items-center justify-center text-on-secondary shrink-0 shadow-xs">
+<span class="material-symbols-outlined text-[20px]">security</span>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface font-bold">ReMarket Escrow 48h</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 leading-snug">
+              Số tiền <span class="font-semibold text-on-surface">7.900.000 đ</span> sẽ được sàn tạm giữ an toàn. Chỉ giải ngân cho người bán khi bạn xác nhận máy chuẩn mô tả.
+            </p>
+</div>
+</div>
+</div>
+<!-- Main Action Buttons -->
+<div class="space-y-2 pt-1">
+<button class="w-full py-3.5 px-4 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg font-bold flex items-center justify-center gap-2 transition-all shadow-md hover:shadow-lg active:scale-98" id="confirmOrderBtn">
+<span class="material-symbols-outlined text-[20px]">shopping_cart_checkout</span>
+<span>Tạo đơn mua (7.900.000 đ)</span>
+</button>
+<button class="w-full py-2.5 px-4 rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold transition-colors flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">bookmark</span>
+<span>Đặt cọc giữ máy (500.000 đ)</span>
+</button>
+</div>
+<!-- Buyer Safety Checklist -->
+<div class="p-3.5 rounded-xl bg-surface-container-low/60 space-y-2.5">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block font-bold">Cẩm nang đồng kiểm</span>
+<div class="flex items-start gap-2 text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">check</span>
+<span>Kiểm tra số Serial / IMEI trùng khớp khay SIM và vỏ hộp.</span>
+</div>
+<div class="flex items-start gap-2 text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">check</span>
+<span>Đăng xuất hoàn toàn iCloud trước khi hoàn tất giao dịch.</span>
+</div>
+<div class="flex items-start gap-2 text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">check</span>
+<span>Kiểm tra TrueTone và cảm ứng đa điểm toàn màn hình.</span>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<!-- Dynamic Chat & Negotiation Micro-Interactions Script -->
+<script>
+  (function() {
+    const input = document.getElementById('chatInputField');
+    const sendBtn = document.getElementById('sendBtn');
+    const chatStream = document.getElementById('chatStream');
+    const quickOfferTrigger = document.getElementById('quickOfferTrigger');
+    const confirmOrderBtn = document.getElementById('confirmOrderBtn');
+
+    if (!input || !sendBtn || !chatStream) return;
+
+    // Auto-scroll to bottom of chat
+    const scrollToBottom = () => {
+      chatStream.scrollTop = chatStream.scrollHeight;
+    };
+    scrollToBottom();
+
+    // Auto-expand textarea
+    input.addEventListener('input', () => {
+      input.style.height = 'auto';
+      input.style.height = Math.min(input.scrollHeight, 120) + 'px';
+    });
+
+    // Handle Send Message
+    const sendMessage = () => {
+      const text = input.value.trim();
+      if (!text) return;
+
+      const timeNow = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+      
+      const msgWrapper = document.createElement('div');
+      msgWrapper.className = 'flex justify-end gap-2.5 items-end animate-fadeIn';
+      msgWrapper.innerHTML = `
+        <div class="flex flex-col items-end max-w-md">
+          <div class="p-3.5 rounded-2xl rounded-tr-xs bg-primary text-on-primary shadow-sm">
+            <p class="font-body-md text-body-md leading-relaxed">${escapeHtml(text)}</p>
+          </div>
+          <div class="flex items-center gap-1 mt-1 font-label-sm text-label-sm text-outline">
+            <span>${timeNow}</span>
+            <span class="material-symbols-outlined text-[14px] text-outline">done</span>
+          </div>
+        </div>
+      `;
+
+      chatStream.appendChild(msgWrapper);
+      input.value = '';
+      input.style.height = '40px';
+      scrollToBottom();
+
+      // Simulated auto-reply after 1.8s
+      setTimeout(() => {
+        const replyWrapper = document.createElement('div');
+        replyWrapper.className = 'flex justify-start gap-2.5 items-start animate-fadeIn';
+        replyWrapper.innerHTML = `
+          <div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed font-bold text-xs shrink-0 mt-1">
+            MA
+          </div>
+          <div class="flex flex-col items-start max-w-md">
+            <span class="font-label-sm text-label-sm text-outline mb-1 ml-1">Nguyễn Minh Anh</span>
+            <div class="p-3.5 rounded-2xl rounded-tl-xs bg-surface-container-low text-on-surface shadow-xs">
+              <p class="font-body-md text-body-md leading-relaxed">
+                Ok bạn nhé! Mình đã gói máy kèm hộp và sạc sẵn rồi, bạn có thể tạo đơn ký quỹ bất cứ lúc nào nha! 📦
+              </p>
+            </div>
+            <span class="font-label-sm text-label-sm text-outline mt-1 ml-1">${new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}</span>
+          </div>
+        `;
+        chatStream.appendChild(replyWrapper);
+        scrollToBottom();
+      }, 1600);
+    };
+
+    sendBtn.addEventListener('click', sendMessage);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+
+    // Helper HTML Escape
+    function escapeHtml(string) {
+      const div = document.createElement('div');
+      div.textContent = string;
+      return div.innerHTML;
+    }
+
+    // Quick Offer click helper
+    if (quickOfferTrigger) {
+      quickOfferTrigger.addEventListener('click', () => {
+        input.value = 'Mình xin phép gửi đề xuất giá 7.900.000 đ nhận máy trong hôm nay nhé!';
+        input.focus();
+      });
+    }
+
+    if (confirmOrderBtn) {
+      confirmOrderBtn.addEventListener('click', () => {
+        const toast = document.createElement('div');
+        toast.className = 'fixed bottom-6 right-6 z-50 px-5 py-3 rounded-xl bg-inverse-surface text-inverse-on-surface font-label-md text-label-md flex items-center gap-3 shadow-xl animate-bounce';
+        toast.innerHTML = `
+          <span class="material-symbols-outlined text-secondary text-[22px]">check_circle</span>
+          <span>Đang chuyển hướng sang cổng ký quỹ ReMarket Escrow...</span>
+        `;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+      });
+    }
+  })();
+</script></main><footer class="w-full bg-surface-container-lowest border-t border-surface-container-high"><div class="max-w-7xl mx-auto px-6 lg:px-12 py-10"><div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-surface-container-high"><div class="flex items-center gap-3"><img alt="ReMarket Brand Logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBevoVcbKDJ5B9hm9RMpeAdT0QZ1efMPyCBSDDIskBk6yXsdvEQLwgTguqRfznTkQ74pIMjOZfXkNz83DXzXrg7ohw0IOHk-8PoBXckX7dMCmjCQO_DQXeEMm-F874Cfr8SLzMCszZYUokpaSojaa2VaDHNg15FAC_gJA2tqgEC9ZFvvl1PVtyKerbcj3zHtR1fvqwfh0f_KJ65S4uWAnxu7fmCLwL_zNj-cxoh3OXeKw"/><span class="font-headline-sm text-headline-sm text-primary font-bold">ReMarket</span><span class="font-body-sm text-body-sm text-outline-variant">|</span><span class="font-body-sm text-body-sm text-on-surface-variant">Sàn Giao Dịch Đồ Cũ &amp; Re-Commerce Xác Thực 100%</span></div><div class="flex flex-wrap items-center justify-center gap-6"><div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md"><span class="material-symbols-outlined text-secondary text-[20px]">verified_user</span><span>Bảo vệ người mua 48h</span></div><div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md"><span class="material-symbols-outlined text-tertiary text-[20px]">local_shipping</span><span>Giao nhận tận cửa</span></div><div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md"><span class="material-symbols-outlined text-primary text-[20px]">lock_reset</span><span>Thanh toán ký quỹ Escrow</span></div></div></div><div class="flex flex-col md:flex-row items-center justify-between gap-4 pt-6"><div class="flex flex-wrap items-center justify-center gap-6"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" data-path="quy-che-hoat-dong" href="#">Quy chế hoạt động</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" data-path="chinh-sach-bao-mat" href="#">Chính sách bảo mật</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" data-path="giai-quyet-tranh-chap" href="#">Giải quyết tranh chấp</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" data-path="tro-giup" href="#">Trung tâm trợ giúp</a></div><p class="font-body-sm text-body-sm text-outline">© 2024 ReMarket Inc. Tất cả quyền được bảo lưu.</p></div></div></footer></body></html>

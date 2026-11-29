@@ -5,6 +5,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { di } from '@/core/di/container';
 import { Listing } from '@/domain/catalog/entities/Listing';
 import { useAuth } from '@/presentation/hooks/useAuth';
+import { MarketplaceHeader } from '@/presentation/components/MarketplaceHeader';
 
 const conditionLabels: Record<Listing['condition'], string> = {
   new: 'Mới',
@@ -144,7 +145,9 @@ export default function ListingDetailScreen() {
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <View style={styles.screen}>
+      <MarketplaceHeader />
+      <ScrollView contentContainerStyle={styles.container}>
       {error ? <HelperText type="error">{error}</HelperText> : null}
       {notice ? <HelperText type="info">{notice}</HelperText> : null}
       {!listing ? (
@@ -243,11 +246,13 @@ export default function ListingDetailScreen() {
           </View>
         </View>
       )}
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  screen: { flex: 1 },
   center: { alignItems: 'center', flex: 1, justifyContent: 'center' },
   container: {
     alignSelf: 'center',

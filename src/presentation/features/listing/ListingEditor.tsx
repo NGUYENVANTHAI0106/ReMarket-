@@ -48,6 +48,7 @@ export function ListingEditor({ listing, onSaved }: ListingEditorProps) {
   const [aiLoading, setAiLoading] = useState(false);
   const [aiController, setAiController] = useState<AbortController | null>(null);
   const imageKeySequence = useRef(0);
+  const savedDraft = useRef<Listing | null>(null);
 
   const selectedCategory = useMemo(() => categories.find((item) => item.id === categoryId), [categories, categoryId]);
 
@@ -147,6 +148,10 @@ export function ListingEditor({ listing, onSaved }: ListingEditorProps) {
     setImages((current) => current.filter((image) => image.key !== key));
   };
 
+  const imageBase64 = images
+    .map((image) => image.uri.match(/^data:image\/[^;]+;base64,(.+)$/)?.[1] ?? image.upload?.base64)
+    .find((data): data is string => Boolean(data));
+
   const suggestWithAI = async () => {
     aiController?.abort();
     const controller = new AbortController();
@@ -161,12 +166,14 @@ export function ListingEditor({ listing, onSaved }: ListingEditorProps) {
         condition,
         price: Number(price),
         highlights: description,
+        imageBase64,
       }, controller.signal);
       let text = '';
       for await (const delta of stream) {
         text += delta;
         setAiText(text);
       }
+      if (!text.trim()) throw new Error('AI_EMPTY_RESPONSE');
     } catch (caught) {
       if (caught instanceof Error && caught.name === 'AbortError') return;
       if (caught instanceof Error && caught.message === 'UNAUTHENTICATED') {
@@ -182,6 +189,7 @@ export function ListingEditor({ listing, onSaved }: ListingEditorProps) {
   };
 
   const save = async () => {
+    if (loading) return;
     if (!user) {
       router.replace('/auth/sign-in');
       return;
@@ -200,7 +208,8 @@ export function ListingEditor({ listing, onSaved }: ListingEditorProps) {
     const uploadedPaths: string[] = [];
     try {
       const imagePaths = images.map((image) => image.storagePath ?? image.uri);
-      if (!listing) {
+      draft = savedDraft.current ?? listing;
+      if (!draft) {
         draft = await di.createListingUseCase.execute({
           title,
           description,
@@ -215,8 +224,7 @@ export function ListingEditor({ listing, onSaved }: ListingEditorProps) {
           setSuccess('Bản nháp và ảnh đã được lưu trên thiết bị. Hãy kết nối mạng để đồng bộ.');
           return;
         }
-      } else {
-        draft = listing;
+        savedDraft.current = draft;
       }
 
       const finalPaths: string[] = [];
@@ -240,8 +248,12 @@ export function ListingEditor({ listing, onSaved }: ListingEditorProps) {
         imagePaths: finalPaths,
       }, draft.version);
       committed = true;
-      const saved = listing ? updated : await di.publishListingUseCase.execute(updated.id);
-      setSuccess(listing ? 'Đã cập nhật tin đăng.' : 'Đã gửi tin đăng, chờ quản trị viên duyệt.');
+      savedDraft.current = updated;
+      setImages(images.map((image, position) => ({ ...image, storagePath: finalPaths[position], upload: undefined })));
+      const submitting = updated.status === 'draft';
+      const saved = submitting ? await di.publishListingUseCase.execute(updated.id) : updated;
+      savedDraft.current = saved;
+      setSuccess(submitting ? 'Đã gửi tin đăng, chờ quản trị viên duyệt.' : 'Đã cập nhật tin đăng.');
       onSaved?.(saved);
     } catch (caught) {
       let message = getListingErrorMessage(caught);
@@ -266,10 +278,10 @@ export function ListingEditor({ listing, onSaved }: ListingEditorProps) {
   return (
     <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
       <Title>{listing ? 'Chỉnh sửa tin đăng' : 'Đăng tin'}</Title>
-      <TextInput label="Tên tin" value={title} onChangeText={setTitle} maxLength={120} />
-      <TextInput label="Mô tả" value={description} onChangeText={setDescription} multiline />
-      <TextInput label="Giá (VND)" value={price} onChangeText={setPrice} keyboardType="numeric" />
-      <TextInput label="Tỉnh/thành" value={city} onChangeText={setCity} />
+      <TextInput mode="outlined" label="Tên tin" value={title} onChangeText={setTitle} maxLength={120} />
+      <TextInput mode="outlined" label="Mô tả" value={description} onChangeText={setDescription} multiline />
+      <TextInput mode="outlined" label="Giá (VND)" value={price} onChangeText={setPrice} keyboardType="numeric" />
+      <TextInput mode="outlined" label="Tỉnh/thành" value={city} onChangeText={setCity} />
       <Menu
         visible={categoryMenuOpen}
         onDismiss={() => setCategoryMenuOpen(false)}
@@ -330,14 +342,15 @@ export function ListingEditor({ listing, onSaved }: ListingEditorProps) {
         ? <HelperText type="error">Chi tiết từ Supabase: {errorDetails}</HelperText>
         : null}
       {success ? <HelperText type="info">{success}</HelperText> : null}
-      {aiText ? <TextInput label="Gợi ý AI" value={aiText} onChangeText={setAiText} multiline /> : null}
-      <Button mode="outlined" onPress={suggestWithAI} loading={aiLoading} disabled={aiLoading || !title.trim()}>
-        ✨ AI gợi ý mô tả
+      {aiText ? <TextInput mode="outlined" label="Gợi ý AI" value={aiText} onChangeText={setAiText} multiline /> : null}
+      <Button mode="outlined" onPress={suggestWithAI} loading={aiLoading} disabled={aiLoading || (!title.trim() && !imageBase64)}>
+        {imageBase64 ? 'AI phân tích ảnh và viết mô tả' : 'AI gợi ý mô tả'}
       </Button>
+      {images.length > 0 && <Text variant="bodySmall">{imageBase64 ? 'AI sẽ đọc ảnh mới chọn đầu tiên. Kiểm tra lại nhận xét trước khi dùng.' : 'Thêm một ảnh mới để AI phân tích.'}</Text>}
       {aiLoading ? <Button mode="text" onPress={() => aiController?.abort()}>Huỷ gợi ý</Button> : null}
       {aiText ? <Button mode="text" onPress={() => setDescription(aiText)}>Sử dụng gợi ý</Button> : null}
       <Button mode="contained" loading={loading} disabled={loading} onPress={save} style={styles.button}>
-        {listing ? 'Lưu thay đổi' : 'Đăng bán'}
+        {listing && listing.status !== 'draft' ? 'Lưu thay đổi' : 'Gửi duyệt'}
       </Button>
     </ScrollView>
   );
@@ -373,7 +386,12 @@ function getListingErrorMessage(error: unknown): string {
   if (message.startsWith('IMAGE_TOO_LARGE')) return 'Mỗi ảnh không được vượt quá 5 MB.';
   if (message === 'UNSUPPORTED_IMAGE_TYPE') return 'Chỉ hỗ trợ ảnh JPEG, PNG hoặc WebP.';
   if (message === 'UNAUTHENTICATED') return 'Đăng nhập để tạo hoặc chỉnh sửa tin đăng.';
+  if (message === 'AI_IMAGE_INVALID') return 'AI chỉ nhận ảnh JPEG, PNG hoặc WebP tối đa 5 MB. Hãy chọn ảnh khác.';
+  if (message === 'AI_IMAGE_UNSUPPORTED') return 'Nhà cung cấp AI hiện chưa hỗ trợ phân tích ảnh.';
+  if (message === 'RATE_LIMITED') return 'AI đang quá tải hoặc đã hết hạn mức. Vui lòng thử lại sau.';
+  if (message === 'AI_PROVIDER_ERROR' || message === 'AI_EMPTY_RESPONSE') return 'AI chưa trả về được gợi ý. Bạn có thể thử lại hoặc tự nhập mô tả.';
   if (message === 'AI_NOT_CONFIGURED' || message === 'AI_FUNCTION_UNAVAILABLE') return 'AI chưa sẵn sàng trên máy chủ. Bạn vẫn có thể tự nhập mô tả.';
+  if (code === '23514' && message.includes('listings_status_check')) return 'Máy chủ chưa hỗ trợ trạng thái chờ duyệt. Bản nháp đã được lưu. Bạn có thể mở lại trong Tin đăng của tôi và gửi duyệt sau.';
   if (message === 'CONFLICT') return 'Tin đã được thay đổi ở nơi khác. Tải lại rồi thử lại.';
   if (message.includes('Failed to fetch') || message.includes('Network request failed')) return 'Không thể kết nối máy chủ. Hãy kiểm tra mạng rồi thử lại.';
   if (status || code) return 'Không thể lưu tin đăng. Chi tiết lỗi từ Supabase ở bên dưới.';
@@ -402,7 +420,7 @@ function isAuthenticationError(error: unknown): boolean {
 }
 
 const styles = StyleSheet.create({
-  container: { flexGrow: 1, padding: 16, gap: 12 },
+  container: { alignSelf: 'center', flexGrow: 1, gap: 12, maxWidth: 800, padding: 16, width: '100%' },
   section: { gap: 8, marginTop: 4 },
   imageHeader: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
   imageList: { gap: 10, paddingVertical: 6 },

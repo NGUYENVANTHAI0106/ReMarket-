@@ -7,6 +7,7 @@ import { Listing } from '@/domain/catalog/entities/Listing';
 import { ListingModerationAction } from '@/domain/admin/repositories/AdminRepository';
 import { useAuth } from '@/presentation/hooks/useAuth';
 import { ListingThumbnail } from '@/presentation/components/ListingThumbnail';
+import { MarketplaceHeader } from '@/presentation/components/MarketplaceHeader';
 
 const actionLabels: Record<ListingModerationAction, string> = {
   approve: 'Duyệt tin',
@@ -78,7 +79,9 @@ export default function AdminScreen() {
   if (user?.role !== 'admin') return null;
 
   return (
-    <View style={styles.container}>
+    <View style={styles.screen}>
+      <MarketplaceHeader />
+      <View style={styles.container}>
       <Title>Bảng điều khiển Quản trị</Title>
       {error ? <HelperText type="error">{error}</HelperText> : null}
       <FlatList
@@ -95,12 +98,13 @@ export default function AdminScreen() {
             />
             {!item.deletedAt ? (
               <Card.Actions>
-                {item.status === 'pending' ? (
-                  <>
-                  <Button textColor="#b3261e" onPress={() => setSelected({ listing: item, action: 'reject' })}>Từ chối</Button>
+                {item.status === 'pending' && (
+                  <Button mode="text" textColor="#b3261e" onPress={() => setSelected({ listing: item, action: 'reject' })}>Từ chối</Button>
+                )}
+                {item.status === 'pending' && (
                   <Button mode="contained" onPress={() => setSelected({ listing: item, action: 'approve' })}>Duyệt tin</Button>
-                  </>
-                ) : item.status === 'published'
+                )}
+                {item.status === 'published'
                   ? <Button onPress={() => setSelected({ listing: item, action: 'hide' })}>Ẩn tin</Button>
                   : item.status === 'hidden'
                     ? <Button onPress={() => setSelected({ listing: item, action: 'publish' })}>Hiện tin</Button>
@@ -129,12 +133,14 @@ export default function AdminScreen() {
           </Dialog.Actions>
         </Dialog>
       </Portal>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   center: { alignItems: 'center', flex: 1, justifyContent: 'center' },
-  container: { flex: 1, padding: 16 },
+  screen: { flex: 1 },
+  container: { alignSelf: 'center', flex: 1, maxWidth: 1120, padding: 16, width: '100%' },
   list: { gap: 12, paddingVertical: 12 },
 });

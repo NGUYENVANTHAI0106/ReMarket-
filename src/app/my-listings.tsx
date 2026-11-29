@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { FlatList, StyleSheet, View } from 'react-native';
+import { FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { ActivityIndicator, Button, Card, Chip, HelperText, Text, Title } from 'react-native-paper';
 import { useRouter } from 'expo-router';
 import { di } from '@/core/di/container';
@@ -8,6 +8,7 @@ import { SellerRevenue } from '@/domain/request/entities/SellerRevenue';
 import { ListingThumbnail } from '@/presentation/components/ListingThumbnail';
 import { SellerRevenueCard } from '@/presentation/components/SellerRevenueCard';
 import { useAuth } from '@/presentation/hooks/useAuth';
+import { MarketplaceHeader } from '@/presentation/components/MarketplaceHeader';
 
 const statusNames: Record<Listing['status'], string> = {
   draft: 'Bản nháp',
@@ -27,8 +28,12 @@ const statusColors: Record<Listing['status'], string> = {
 
 export default function MyListingsScreen() {
   const router = useRouter();
+  const { width } = useWindowDimensions();
+  const desktop = width >= 768;
   const { user, loading: authLoading } = useAuth();
   const [listings, setListings] = useState<Listing[]>([]);
+  const [statusFilter, setStatusFilter] = useState<Listing['status'] | 'all'>('all');
+  const visibleListings = statusFilter === 'all' ? listings : listings.filter(({ status }) => status === statusFilter);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [revenue, setRevenue] = useState<SellerRevenue | null>(null);
@@ -74,30 +79,38 @@ export default function MyListingsScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <View style={styles.screen}>
+      <MarketplaceHeader />
+      <View style={styles.container}>
       <View style={styles.header}>
-        <Title>Tin đăng của tôi</Title>
-        <Button mode="text" onPress={load}>Tải lại</Button>
+        <Title style={{ fontWeight: '800' }}>Tin đăng của tôi</Title>
+        <Button mode="contained" icon="plus" onPress={() => router.navigate('/sell')}>Đăng tin</Button>
+      </View>
+      <View style={styles.filters}>
+        <Chip selected={statusFilter === 'all'} onPress={() => setStatusFilter('all')}>Tất cả</Chip>
+        {(Object.keys(statusNames) as Listing['status'][]).map((status) => (
+          <Chip key={status} selected={statusFilter === status} onPress={() => setStatusFilter(status)}>{statusNames[status]}</Chip>
+        ))}
       </View>
       <SellerRevenueCard revenue={revenue} loading={revenueLoading} error={revenueError} />
       {loading ? <ActivityIndicator /> : null}
       {error ? <HelperText type="error">{error}</HelperText> : null}
-      {!loading && !error && listings.length === 0 ? <Text>Bạn chưa có tin đăng nào.</Text> : null}
+      {!loading && !error && visibleListings.length === 0 ? <Text>{statusFilter === 'all' ? 'Bạn chưa có tin đăng nào.' : 'Không có tin ở trạng thái này.'}</Text> : null}
       <FlatList
-        data={listings}
+        data={visibleListings}
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.list}
         renderItem={({ item }) => (
-          <Card>
+          <Card mode="outlined">
             <Card.Content style={styles.listingRow}>
               <ListingThumbnail storagePath={item.images[0]} size={88} />
-              <View style={styles.listingDetails}>
-                <Text variant="titleMedium" numberOfLines={1}>{item.title}</Text>
+              <View style={[styles.listingDetails, desktop && styles.desktopDetails]}>
+                <Text variant="titleMedium" numberOfLines={1} style={desktop && styles.desktopTitle}>{item.title}</Text>
                 <Chip compact style={[styles.statusChip, { backgroundColor: statusColors[item.status] }]}>
                   {statusNames[item.status]}
                 </Chip>
-                <Text variant="titleSmall">{item.price.toLocaleString('vi-VN')} VNĐ</Text>
-                <Text variant="bodySmall" numberOfLines={1}>{item.city}</Text>
+                <Text variant="titleSmall" style={desktop && styles.desktopPrice}>{item.price.toLocaleString('vi-VN')} VNĐ</Text>
+                <Text variant="bodySmall" numberOfLines={1} style={desktop && styles.desktopCity}>{item.city}</Text>
                 <Button
                   compact
                   mode="text"
@@ -116,16 +129,23 @@ export default function MyListingsScreen() {
           </Card>
         )}
       />
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, gap: 12, padding: 16 },
+  screen: { flex: 1 },
+  container: { alignSelf: 'center', flex: 1, gap: 12, maxWidth: 1120, padding: 16, width: '100%' },
   header: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
+  filters: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   list: { gap: 12, paddingBottom: 24 },
   listingRow: { alignItems: 'center', flexDirection: 'row', gap: 12, paddingVertical: 12 },
   listingDetails: { flex: 1, gap: 4 },
   statusChip: { alignSelf: 'flex-start' },
+  desktopDetails: { flexDirection: 'row', gap: 16, alignItems: 'center' },
+  desktopTitle: { flex: 2 },
+  desktopPrice: { flex: 1, textAlign: 'right', fontVariant: ['tabular-nums'] },
+  desktopCity: { flex: 1 },
   editButton: { alignSelf: 'flex-start', marginLeft: -8 },
 });

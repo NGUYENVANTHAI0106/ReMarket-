@@ -20,6 +20,7 @@ import { di } from '@/core/di/container';
 import { SellerRevenue } from '@/domain/request/entities/SellerRevenue';
 import { SellerRevenueCard } from '@/presentation/components/SellerRevenueCard';
 import { useAuth } from '@/presentation/hooks/useAuth';
+import { MarketplaceHeader } from '@/presentation/components/MarketplaceHeader';
 
 type AvatarSelection = {
   uri: string;
@@ -160,6 +161,7 @@ export default function ProfileScreen() {
   const initials = (user.displayName || user.email).trim().slice(0, 1).toUpperCase() || 'U';
   return (
     <>
+      <MarketplaceHeader />
       <ScrollView contentContainerStyle={styles.container}>
         <SellerRevenueCard revenue={revenue} loading={revenueLoading} error={revenueError} />
         <View style={styles.header}>
@@ -244,7 +246,7 @@ function getImageMimeType(mimeType?: string | null, fileName?: string | null, ur
 const styles = StyleSheet.create({
   center: { alignItems: 'center', flex: 1, justifyContent: 'center' },
   guest: { alignItems: 'center', flex: 1, gap: 16, justifyContent: 'center', padding: 24 },
-  container: { gap: 12, padding: 16 },
+  container: { alignSelf: 'center', gap: 12, maxWidth: 1120, padding: 16, width: '100%' },
   header: { alignItems: 'center', flexDirection: 'row', gap: 16, paddingVertical: 8 },
   identity: { flex: 1, gap: 4 },
   roleChip: { alignSelf: 'flex-start', marginTop: 4 },

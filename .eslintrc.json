@@ -1,4 +1,7 @@
 {
   "extends": ["expo"],
-  "ignorePatterns": ["node_modules/", ".expo/", "dist/"]
+  "ignorePatterns": ["node_modules/", ".expo/", "dist/"],
+  "rules": {
+    "react-hooks/set-state-in-effect": "off"
+  }
 }

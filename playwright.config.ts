@@ -12,7 +12,7 @@ export default defineConfig({
     { name: 'mobile', use: { ...devices['iPhone 13'] } },
   ],
   webServer: {
-    command: 'npx serve dist -l 4173',
+    command: 'npx serve -s dist -l 4173',
     url: 'http://127.0.0.1:4173',
     reuseExistingServer: true,
   },

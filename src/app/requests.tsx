@@ -1,10 +1,19 @@
 import { useCallback, useEffect, useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { ActivityIndicator, Button, Card, HelperText, Text, Title } from 'react-native-paper';
+import { ActivityIndicator, Button, Card, HelperText, SegmentedButtons, Text, Title } from 'react-native-paper';
 import { di } from '@/core/di/container';
 import { PurchaseRequest } from '@/domain/request/entities/PurchaseRequest';
 import { useAuth } from '@/presentation/hooks/useAuth';
+import { MarketplaceHeader } from '@/presentation/components/MarketplaceHeader';
+
+const statusLabels: Record<PurchaseRequest['status'], string> = {
+  pending: 'Chờ phản hồi',
+  accepted: 'Đã chấp nhận',
+  rejected: 'Đã từ chối',
+  completed: 'Đã hoàn tất',
+  cancelled: 'Đã hủy',
+};
 
 export default function RequestsScreen() {
   const router = useRouter();
@@ -13,6 +22,8 @@ export default function RequestsScreen() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const [savingId, setSavingId] = useState('');
+  const [direction, setDirection] = useState('buyer');
+  const visibleItems = items.filter((item) => direction === 'buyer' ? item.buyerId === user?.id : item.sellerId === user?.id);
 
   const load = useCallback(async () => {
     if (!user) return;
@@ -58,30 +69,36 @@ export default function RequestsScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <View style={styles.screen}>
+      <MarketplaceHeader />
+      <View style={styles.container}>
       <Title>Đơn mua & yêu cầu mua hàng</Title>
-      {error ? <HelperText type="error">{error}</HelperText> : null}
+      <SegmentedButtons value={direction} onValueChange={setDirection} buttons={[
+        { value: 'buyer', label: 'Đơn mua của tôi' },
+        { value: 'seller', label: 'Yêu cầu nhận được' },
+      ]} />
+      {error ? <><HelperText type="error">{error}</HelperText><Button onPress={load}>Thử lại</Button></> : null}
       {loading ? <ActivityIndicator /> : null}
-      {!loading && !error && items.length === 0 ? <Text>Chưa có yêu cầu mua</Text> : null}
+      {!loading && !error && visibleItems.length === 0 ? <Text>{direction === 'buyer' ? 'Bạn chưa gửi yêu cầu mua nào.' : 'Bạn chưa nhận được yêu cầu mua nào.'}</Text> : null}
       <FlatList
-        data={items}
+        data={visibleItems}
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.list}
         renderItem={({ item }) => {
           const isBuyer = item.buyerId === user?.id;
           return (
-            <Card>
+            <Card mode="outlined">
               <Card.Title
                 title={`Yêu cầu ${item.id.slice(0, 8)}`}
-                subtitle={`${isBuyer ? 'Bạn là người mua' : 'Bạn là người bán'} · ${item.status}`}
+                subtitle={`${isBuyer ? 'Bạn là người mua' : 'Bạn là người bán'} · ${statusLabels[item.status]}`}
               />
               <Card.Actions>
-                {!isBuyer && item.status === 'pending' ? (
-                  <>
-                    <Button disabled={savingId === item.id} onPress={() => decide(item.id, 'reject')}>Từ chối</Button>
-                    <Button mode="contained" loading={savingId === item.id} disabled={Boolean(savingId)} onPress={() => decide(item.id, 'accept')}>Xác nhận bán</Button>
-                  </>
-                ) : null}
+                {!isBuyer && item.status === 'pending' && (
+                  <Button mode="text" disabled={Boolean(savingId)} onPress={() => decide(item.id, 'reject')}>Từ chối</Button>
+                )}
+                {!isBuyer && item.status === 'pending' && (
+                  <Button mode="contained" loading={savingId === item.id} disabled={Boolean(savingId)} onPress={() => decide(item.id, 'accept')}>Xác nhận bán</Button>
+                )}
                 {isBuyer && item.status === 'pending' ? (
                   <Button disabled={Boolean(savingId)} onPress={() => decide(item.id, 'cancel')}>Hủy yêu cầu</Button>
                 ) : null}
@@ -93,11 +110,13 @@ export default function RequestsScreen() {
           );
         }}
       />
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 16 },
+  screen: { flex: 1 },
+  container: { alignSelf: 'center', flex: 1, gap: 12, maxWidth: 1120, padding: 16, width: '100%' },
   list: { gap: 12, paddingVertical: 12 },
 });

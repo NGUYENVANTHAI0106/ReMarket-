@@ -1,5 +1,5 @@
-import { View, StyleSheet } from 'react-native';
-import { TextInput, Button, Title, HelperText } from 'react-native-paper';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { TextInput, Button, Title, HelperText, Text, useTheme } from 'react-native-paper';
 import { useState } from 'react';
 import { useRouter, Link } from 'expo-router';
 import { di } from '@/core/di/container';
@@ -10,6 +10,9 @@ export default function SignInScreen() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const router = useRouter();
+  const theme = useTheme();
+  const { width } = useWindowDimensions();
+  const desktop = width >= 900;
 
   const handleSignIn = async () => {
     if (!email || !password) {
@@ -29,8 +32,17 @@ export default function SignInScreen() {
   };
 
   return (
-    <View style={styles.container}>
-      <Title style={styles.title}>Welcome back</Title>
+    <View style={[styles.screen, { backgroundColor: theme.colors.background }]}>
+      {desktop ? (
+        <View style={[styles.brandPanel, { backgroundColor: '#151A63' }]}>
+          <View style={styles.brandLogo}><Text style={styles.brandMark}>R</Text></View>
+          <Text variant="headlineLarge" style={styles.brandTitle}>Gia nhập cộng đồng ReMarket.</Text>
+          <Text style={styles.brandCopy}>Mua bán đồ cũ thông minh và an toàn giữa người dùng.</Text>
+        </View>
+      ) : null}
+      <View style={[styles.formPanel, !desktop && styles.mobilePanel]}>
+      <View style={styles.form}>
+      <Title style={styles.title}>Đăng nhập</Title>
       <TextInput
         label="Email"
         value={email}
@@ -55,30 +67,28 @@ export default function SignInScreen() {
         Sign In
       </Button>
       <Link href="/auth/sign-up" asChild>
-        <Button mode="text">Don't have an account? Sign Up</Button>
+        <Button mode="text">Chưa có tài khoản? Tạo tài khoản</Button>
       </Link>
       <Link href="/auth/forgot-password" asChild>
         <Button mode="text">Quên mật khẩu</Button>
       </Link>
+      </View>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 20,
-    justifyContent: 'center',
-  },
-  title: {
-    fontSize: 24,
-    marginBottom: 20,
-    textAlign: 'center',
-  },
-  input: {
-    marginBottom: 12,
-  },
-  button: {
-    marginTop: 12,
-  },
+  screen: { flex: 1, flexDirection: 'row' },
+  brandPanel: { flex: 1, justifyContent: 'center', paddingHorizontal: '10%' },
+  brandLogo: { alignItems: 'center', backgroundColor: '#4F46E5', borderRadius: 14, height: 48, justifyContent: 'center', marginBottom: 24, width: 48 },
+  brandMark: { color: '#FFFFFF', fontSize: 26, fontWeight: '900' },
+  brandTitle: { color: '#FFFFFF', fontWeight: '800', maxWidth: 520 },
+  brandCopy: { color: '#CBD5E1', fontSize: 16, lineHeight: 24, marginTop: 12, maxWidth: 480 },
+  formPanel: { alignItems: 'center', flex: 1, justifyContent: 'center', padding: 32 },
+  mobilePanel: { flex: 1 },
+  form: { maxWidth: 420, width: '100%' },
+  title: { fontSize: 28, fontWeight: '800', marginBottom: 20, textAlign: 'center' },
+  input: { marginBottom: 12 },
+  button: { marginTop: 12 },
 });

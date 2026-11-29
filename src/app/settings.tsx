@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { HelperText, SegmentedButtons, Title } from 'react-native-paper';
 import { ThemePreference, useAppearance } from '@/presentation/hooks/useAppearance';
+import { MarketplaceHeader } from '@/presentation/components/MarketplaceHeader';
 
 export default function SettingsScreen() {
   const { preference, loadError, setPreference } = useAppearance();
@@ -17,7 +18,9 @@ export default function SettingsScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <View style={styles.screen}>
+      <MarketplaceHeader />
+      <View style={styles.container}>
       <Title>Giao diện</Title>
       <SegmentedButtons
         value={preference}
@@ -30,10 +33,12 @@ export default function SettingsScreen() {
       />
       {loadError ? <HelperText type="error">{loadError}</HelperText> : null}
       {error ? <HelperText type="error">{error}</HelperText> : null}
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 16, gap: 16 },
+  screen: { flex: 1 },
+  container: { alignSelf: 'center', flex: 1, gap: 16, maxWidth: 1120, padding: 16, width: '100%' },
 });

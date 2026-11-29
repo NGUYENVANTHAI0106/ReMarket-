@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-slate-50" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tạo tài khoản mới | ReMarket - Nền tảng Mua Bán Đồ Cũ Xác Thực</title>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Font Awesome Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<!-- Tailwind CSS CDN with forms plugin -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#EEF2FF',
+              100: '#E0E7FF',
+              200: '#C7D2FE',
+              300: '#A5B4FC',
+              400: '#818CF8',
+              500: '#6366F1',
+              600: '#4F46E5', /* Brand primary color */
+              700: '#4338CA',
+              800: '#3730A3',
+              900: '#312E81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: CustomStyles -->
+<style data-purpose="custom-utilities">
+    /* Subtle background grid pattern for visual depth */
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    /* Smooth focus rings */
+    input:focus {
+      outline: none;
+    }
+  </style>
+<!-- END: CustomStyles -->
+</head>
+<body class="h-full text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
+<!-- BEGIN: MainContainer -->
+<div class="min-h-full flex flex-col lg:flex-row">
+<!-- BEGIN: BrandShowcaseLeftColumn -->
+<!-- Brand banner & trust elements side (Visible on lg screens and up) -->
+<aside class="relative hidden lg:flex lg:w-1/2 xl:w-[48%] flex-col justify-between bg-gradient-to-br from-slate-900 via-indigo-950 to-brand-900 p-12 xl:p-16 text-white overflow-hidden" data-purpose="brand-showcase">
+<!-- Background decorative glow effects -->
+<div class="absolute -top-32 -left-32 w-96 h-96 bg-brand-500/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-32 -right-32 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none"></div>
+<!-- Top Header: Logo -->
+<div class="relative z-10">
+<a class="inline-flex items-center gap-3 group" href="#" title="Trang chủ ReMarket">
+<div class="w-11 h-11 rounded-xl bg-brand-600 flex items-center justify-center shadow-lg shadow-brand-500/30 group-hover:scale-105 transition-transform duration-200">
+<i class="fa-solid fa-repeat text-xl text-white"></i>
+</div>
+<div class="flex flex-col">
+<span class="text-2xl font-black tracking-tight flex items-center gap-1">
+              ReMarket<span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+</span>
+<span class="text-xs uppercase tracking-wider text-slate-300 font-semibold">Sàn đồ cũ xác thực</span>
+</div>
+</a>
+</div>
+<!-- Center Content: Value Propositions & Trust -->
+<div class="relative z-10 my-auto py-8">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-brand-200 text-xs font-semibold mb-6">
+<span class="flex h-2 w-2 rounded-full bg-emerald-400 animate-ping"></span>
+          Sàn thương mại điện tử C2C thế hệ mới
+        </div>
+<h1 class="text-3xl xl:text-4xl font-extrabold leading-tight tracking-tight mb-5">
+          Gia nhập cộng đồng <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-300 via-indigo-200 to-white">ReMarket</span>.<br/>
+          Mua bán đồ cũ thông minh &amp; an tâm tuyệt đối.
+        </h1>
+<p class="text-slate-300 text-base leading-relaxed mb-8 max-w-lg">
+          Giải pháp mua bán đồ công nghệ, phong cách sống qua sử dụng với quy trình kiểm định minh bạch và cơ chế thanh toán ký quỹ giữ tiền an toàn 100%.
+        </p>
+<!-- Feature List -->
+<ul class="space-y-4 mb-8">
+<li class="flex items-start gap-3.5">
+<div class="flex-shrink-0 w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center border border-emerald-500/30">
+<i class="fa-solid fa-shield-halved text-sm"></i>
+</div>
+<div>
+<h2 class="text-sm font-bold text-white">Ký quỹ Escrow bảo vệ người mua 48h</h2>
+<p class="text-xs text-slate-300">Tiền được giữ an toàn tới khi bạn nhận và kiểm tra thiết bị đúng mô tả.</p>
+</div>
+</li>
+<li class="flex items-start gap-3.5">
+<div class="flex-shrink-0 w-8 h-8 rounded-lg bg-brand-500/20 text-brand-300 flex items-center justify-center border border-brand-500/30">
+<i class="fa-solid fa-certificate text-sm"></i>
+</div>
+<div>
+<h2 class="text-sm font-bold text-white">Kiểm định chất lượng minh bạch</h2>
+<p class="text-xs text-slate-300">Đội ngũ kỹ thuật viên thẩm định máy thật giả và tình trạng linh kiện 100%.</p>
+</div>
+</li>
+<li class="flex items-start gap-3.5">
+<div class="flex-shrink-0 w-8 h-8 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center border border-amber-500/30">
+<i class="fa-solid fa-chart-line text-sm"></i>
+</div>
+<div>
+<h2 class="text-sm font-bold text-white">50,000+ giao dịch thành công / tháng</h2>
+<p class="text-xs text-slate-300">Cộng đồng tín nhiệm cao với hơn 200,000 thành viên tích cực trên toàn quốc.</p>
+</div>
+</li>
+</ul>
+<!-- Social Proof / Testimonial Mini-Card -->
+<div class="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 max-w-lg">
+<div class="flex items-center gap-1 text-amber-400 text-xs mb-2">
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<span class="ml-2 font-semibold text-white text-xs">5.0 / 5.0</span>
+</div>
+<p class="text-xs text-slate-200 italic mb-3">
+            “Đã bán được chiếc MacBook Pro cũ chỉ trong 2 ngày với giá cực tốt, quy trình ReMarket cử người tới tận nơi kiểm định khiến cả người bán và mua đều yên tâm.”
+          </p>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-300 flex items-center justify-center text-slate-700 font-bold text-xs ring-2 ring-brand-400">
+              HN
+            </div>
+<div>
+<p class="text-xs font-bold text-white leading-none">Hoàng Nhật Minh</p>
+<p class="text-[11px] text-slate-300">Thành viên từ 2023 • Đã giao dịch 12 sản phẩm</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Trust Badge Footer -->
+<div class="relative z-10 flex items-center justify-between pt-6 border-t border-white/10 text-xs text-slate-400">
+<span>© 2026 ReMarket Inc. Đã bảo lưu mọi quyền.</span>
+<div class="flex gap-4">
+<a class="hover:text-white transition-colors" href="#">Bảo mật</a>
+<a class="hover:text-white transition-colors" href="#">Điều khoản</a>
+<a class="hover:text-white transition-colors" href="#">Trợ giúp</a>
+</div>
+</div>
+</aside>
+<!-- END: BrandShowcaseLeftColumn -->
+<!-- BEGIN: RegisterFormRightColumn -->
+<main class="flex-1 flex flex-col justify-center px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 py-10 bg-white" data-purpose="registration-content">
+<!-- Mobile Logo Bar -->
+<div class="lg:hidden flex items-center justify-between mb-8 pb-4 border-b border-slate-100">
+<a class="inline-flex items-center gap-2" href="#">
+<div class="w-9 h-9 rounded-lg bg-brand-600 flex items-center justify-center text-white shadow-md">
+<i class="fa-solid fa-repeat text-base"></i>
+</div>
+<span class="text-xl font-bold tracking-tight text-slate-900">ReMarket</span>
+</a>
+<a class="text-sm font-semibold text-brand-600 hover:text-brand-700" href="#login">Đăng nhập</a>
+</div>
+<div class="max-w-md w-full mx-auto">
+<!-- Form Header -->
+<header class="mb-7">
+<div class="flex items-center gap-2 mb-2">
+<span class="inline-block w-2.5 h-2.5 rounded-full bg-brand-600"></span>
+<span class="text-xs uppercase font-bold tracking-wider text-brand-600">Khởi đầu mua bán an toàn</span>
+</div>
+<h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Tạo tài khoản mới</h2>
+<p class="text-sm text-slate-500 mt-1">Bắt đầu săn đồ công nghệ chính hãng và đồ cũ thông minh ngay hôm nay.</p>
+</header>
+<!-- Social Quick Sign-Up -->
+<section class="mb-6" data-purpose="social-auth">
+<div class="grid grid-cols-2 gap-3">
+<!-- Google Button -->
+<button class="w-full flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition duration-150 shadow-sm active:scale-[0.99]" type="button">
+<svg class="w-4 h-4 flex-shrink-0" viewbox="0 0 24 24">
+<path d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.66v3.02h3.88c2.28-2.09 3.66-5.17 3.66-9.12z" fill="#4285F4"></path>
+<path d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.02c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.26v3.12C3.25 21.37 7.34 24 12 24z" fill="#34A853"></path>
+<path d="M5.28 14.3c-.24-.72-.38-1.49-.38-2.3s.14-1.58.38-2.3V6.58H1.26C.46 8.16 0 9.94 0 12c0 2.06.46 3.84 1.26 5.42l4.02-3.12z" fill="#FBBC05"></path>
+<path d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.25 2.63 1.26 6.58l4.02 3.12c.95-2.83 3.6-4.95 6.72-4.95z" fill="#EA4335"></path>
+</svg>
+<span>Google</span>
+</button>
+<!-- Apple Button -->
+<button class="w-full flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition duration-150 shadow-sm active:scale-[0.99]" type="button">
+<i class="fa-brands fa-apple text-base text-slate-900 flex-shrink-0"></i>
+<span>Apple ID</span>
+</button>
+</div>
+<!-- Divider -->
+<div class="relative my-6 text-center">
+<div aria-hidden="true" class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-slate-200"></div>
+</div>
+<span class="relative bg-white px-3 text-xs uppercase tracking-wider text-slate-400 font-medium">Hoặc đăng ký bằng Email</span>
+</div>
+</section>
+<!-- Main Registration Form -->
+<form action="#" class="space-y-4" data-purpose="signup-fields" id="signup-form" method="POST">
+<!-- Field: Full Name -->
+<div>
+<label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5" for="fullName">
+              Tên hiển thị <span class="text-rose-500">*</span>
+</label>
+<div class="relative rounded-xl shadow-sm">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+<i class="fa-regular fa-user text-sm"></i>
+</div>
+<input class="block w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 transition duration-150" id="fullName" name="fullName" placeholder="VD: Huy Nguyễn hoặc ReMarket Store" required="" type="text"/>
+</div>
+</div>
+<!-- Field: Email Address -->
+<div>
+<label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5" for="email">
+              Địa chỉ Email <span class="text-rose-500">*</span>
+</label>
+<div class="relative rounded-xl shadow-sm">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+<i class="fa-regular fa-envelope text-sm"></i>
+</div>
+<input class="block w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 transition duration-150" id="email" name="email" placeholder="name@company.com" required="" type="email" value="huy@gmail.com"/>
+</div>
+</div>
+<!-- Field: Phone Number (Optional but recommended) -->
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide" for="phone">
+                Số điện thoại
+              </label>
+<span class="text-[11px] text-slate-400 font-medium">Bảo vệ tài khoản qua OTP</span>
+</div>
+<div class="relative rounded-xl shadow-sm">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+<i class="fa-solid fa-phone text-sm"></i>
+</div>
+<input class="block w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 transition duration-150" id="phone" name="phone" placeholder="0912 345 678" type="tel"/>
+</div>
+</div>
+<!-- Field: Password -->
+<div>
+<label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5" for="password">
+              Mật khẩu <span class="text-rose-500">*</span>
+</label>
+<div class="relative rounded-xl shadow-sm">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+<i class="fa-solid fa-lock text-sm"></i>
+</div>
+<input class="block w-full rounded-xl border border-slate-300 pl-10 pr-10 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 transition duration-150" id="password" name="password" placeholder="Tối thiểu 8 ký tự, bao gồm chữ &amp; số" required="" type="password" value="secretPassword123"/>
+<button aria-label="Ẩn hiện mật khẩu" class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-slate-600 focus:outline-none" id="toggle-password" type="button">
+<i class="fa-regular fa-eye-slash text-sm"></i>
+</button>
+</div>
+<!-- Password Strength Indicator -->
+<div class="mt-2" data-purpose="password-meter">
+<div class="flex items-center justify-between mb-1">
+<span class="text-[11px] font-medium text-slate-500">Độ an toàn mật khẩu:</span>
+<span class="text-[11px] font-semibold text-emerald-600" id="strength-text">Mạnh</span>
+</div>
+<div class="grid grid-cols-4 gap-1.5 h-1.5">
+<div class="rounded-full bg-emerald-500"></div>
+<div class="rounded-full bg-emerald-500"></div>
+<div class="rounded-full bg-emerald-500"></div>
+<div class="rounded-full bg-emerald-500"></div>
+</div>
+</div>
+</div>
+<!-- Field: Confirm Password -->
+<div>
+<label class="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1.5" for="confirmPassword">
+              Xác nhận mật khẩu <span class="text-rose-500">*</span>
+</label>
+<div class="relative rounded-xl shadow-sm">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+<i class="fa-solid fa-shield-check text-sm"></i>
+</div>
+<input class="block w-full rounded-xl border border-slate-300 pl-10 pr-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 transition duration-150" id="confirmPassword" name="confirmPassword" placeholder="Nhập lại chính xác mật khẩu" required="" type="password" value="secretPassword123"/>
+</div>
+</div>
+<!-- Terms and Policy Agreement -->
+<div class="pt-1">
+<div class="flex items-start">
+<input checked="" class="h-4 w-4 mt-0.5 rounded border-slate-300 text-brand-600 focus:ring-brand-500 cursor-pointer" id="terms" name="terms" required="" type="checkbox"/>
+<label class="ml-2.5 block text-xs leading-relaxed text-slate-600 select-none" for="terms">
+                Tôi đồng ý với <a class="font-semibold text-brand-600 hover:text-brand-700 hover:underline" href="#">Điều khoản dịch vụ</a>, <a class="font-semibold text-brand-600 hover:text-brand-700 hover:underline" href="#">Quy chế kiểm định</a> và <a class="font-semibold text-brand-600 hover:text-brand-700 hover:underline" href="#">Chính sách bảo mật</a> của ReMarket.
+              </label>
+</div>
+</div>
+<!-- Submit Button -->
+<div class="pt-2">
+<button class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-brand-600 text-sm font-bold text-white shadow-lg shadow-brand-600/30 hover:bg-brand-700 focus:ring-4 focus:ring-brand-600/25 active:scale-[0.99] transition duration-150 cursor-pointer" type="submit">
+<span>Đăng ký tài khoản</span>
+<i class="fa-solid fa-arrow-right text-xs"></i>
+</button>
+</div>
+</form>
+<!-- Form Footer: Switch to Login -->
+<footer class="mt-8 text-center" data-purpose="form-switch-login">
+<p class="text-sm text-slate-600">
+            Bạn đã có tài khoản? 
+            <a class="font-bold text-brand-600 hover:text-brand-700 hover:underline transition-colors ml-1 inline-flex items-center gap-1" href="#login">
+              Đăng nhập ngay
+              <i class="fa-solid fa-chevron-right text-[10px]"></i>
+</a>
+</p>
+</footer>
+</div>
+</main>
+<!-- END: RegisterFormRightColumn -->
+</div>
+<!-- END: MainContainer -->
+<!-- BEGIN: InteractiveScripts -->
+<!-- JavaScript for Password toggle view & interaction -->
+<script data-purpose="password-visibility-toggle">
+    document.addEventListener('DOMContentLoaded', () => {
+      const togglePasswordBtn = document.getElementById('toggle-password');
+      const passwordInput = document.getElementById('password');
+
+      if (togglePasswordBtn && passwordInput) {
+        togglePasswordBtn.addEventListener('click', () => {
+          const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+          passwordInput.setAttribute('type', type);
+          
+          const icon = togglePasswordBtn.querySelector('i');
+          if (type === 'text') {
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+            togglePasswordBtn.setAttribute('title', 'Ẩn mật khẩu');
+          } else {
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+            togglePasswordBtn.setAttribute('title', 'Hiện mật khẩu');
+          }
+        });
+      }
+    });
+  </script>
+<!-- END: InteractiveScripts -->
+</body></html>

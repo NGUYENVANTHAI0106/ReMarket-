@@ -8,7 +8,7 @@
 | Phase | Description | Status | Evidence | Next Action |
 |---|---|---|---|---|
 | **P00** | Environment check, scaffolding, dependencies, scripts | PASS | package.json, pnpm-lock.yaml, src/*, configs | Giữ các quality gates trong CI |
-| **P01** | Foundation (Expo, Router, Paper MD3, Supabase init) | IN_PROGRESS | Expo Router, Paper MD3, Supabase config; guest `/` mở catalog; web E2E desktop/mobile 6/6 PASS | Chưa có Android/iOS runtime smoke hoặc public listing test trên thiết bị |
+| **P01** | Foundation (Expo, Router, Paper MD3, Supabase init) | IN_PROGRESS | Expo Router, Paper MD3, Supabase config; Expo SDK package check PASS after aligning image modules; Metro LAN responds HTTP 200; web E2E desktop/mobile 6/6 PASS | Quét URL Metro mới trên iPhone và xác minh runtime thật; ngrok timeout trên network hiện tại |
 | **P02** | Clean Architecture scaffold + DI | PASS | Domain/Data/Presentation, latest dependency-cruiser PASS (111 modules/314 dependencies), unit tests | Tiếp tục thêm use-case tests khi mở module |
 | **P03** | Auth & Profile (Supabase, RLS) | IN_PROGRESS | Profile đọc display name/email/role/phone RPC, có edit/avatar upload; seed token fields đặt `''`. Live demo login trước đó vẫn HTTP 500; migration mới chưa deploy | Chạy migration/seed trên project; xác minh login, role, phone RPC, avatar upload và RLS |
 | **P04** | Catalog & Listings CRUD | IN_PROGRESS | Luồng tạo tin theo thứ tự insert draft → upload Blob → gắn `listing_images`; tin gửi duyệt chuyển `pending`; ảnh listMine/admin sắp theo position, URL qua signed/external resolver | Chạy migration và live-test tạo/sửa/duyệt tin với seller/admin; hosted RLS/Storage chưa xác minh |
@@ -17,6 +17,36 @@
 | **P07** | AI Streaming Suggestion | IN_PROGRESS | Gemini direct stream trước đó trả HTTP 200; Edge Function source xử lý CORS OPTIONS và mọi response | Hosted Edge endpoint trước đó trả 404; deploy function/secrets, xác minh authenticated browser stream |
 | **P08** | Admin, Polish, Performance (60fps) | IN_PROGRESS | Admin queue pending-first với ảnh, giá, trạng thái, duyệt/từ chối; my-listings horizontal thumbnails/status; revenue card Profile/My Listings | Kiểm tra visual/accessibility trên native, đo profiler thiết bị; deploy/live-test admin |
 | **P09** | Automated Tests, CI/CD Fastlane, Release | IN_PROGRESS | Local typecheck/lint/arch PASS (111 modules/314 dependencies); Vitest 15 files/41 tests PASS; web export PASS; Playwright desktop/mobile 6/6 PASS | Chạy RLS/mobile E2E trên môi trường phù hợp; chưa có signed APK/AAB/IPA hoặc artifact verification |
+
+## Stitch UI/UX redesign integration
+
+The supplied `stitch_full_ui_ux_redesign_system.zip` was extracted into the workspace under `.stitch-reference/` for visual review. It contains 9 mobile/desktop product screenshots, 9 matching HTML references, and `remarket_system/DESIGN.md`.
+
+| Stitch screen | ReMarket route | Integration status | Evidence |
+|---|---|---|---|
+| Khám phá / Trang chủ | `/` and `/(tabs)/home` | PASS (implemented) | Shared header, hero search, backed category chips, price/condition/sort filters and pagination, responsive 2/3/4-column listing grid |
+| Chi tiết sản phẩm iPhone 13 | `/listing/[id]` | PASS (implemented) | Shared header, gallery, seller/details, favorite/chat/purchase actions |
+| Đăng tin mới | `/(tabs)/sell` and `/listing/create` | PASS (implemented) | Shared header and existing ListingEditor, preserving AI draft, upload, offline queue behavior |
+| Quản lý tin đăng của tôi | `/my-listings` | IN_PROGRESS | Fixed content wrapper, added status filters and posting CTA; inventory table and authenticated verification pending |
+| Danh sách yêu thích | `/(tabs)/favorites` | PASS (implemented) | Shared header and responsive ListingCard grid with removal from saved items |
+| Đăng ký tài khoản | `/auth/sign-up` | PASS (implemented) | Desktop split-brand panel, responsive form, retained sign-up validation |
+| Đơn mua & yêu cầu mua hàng | `/requests` | IN_PROGRESS | Buyer/seller tabs, Vietnamese status labels, retry and outlined cards; authenticated verification pending |
+| Tin nhắn | `/(tabs)/messages` and `/chat/[id]` | IN_PROGRESS | Chat panel, sender-specific bubbles, retry and send feedback, message deduplication; desktop conversation sidebar pending |
+| Hồ sơ/cài đặt tài khoản | `/(tabs)/profile` and `/settings` | IN_PROGRESS | Shared header and profile max-width layout; settings visual polish pending |
+
+Implemented shared design tokens:
+- Primary `#4F46E5`, secondary `#006C49`, canvas `#F8FAFC`, surface `#FFFFFF`, neutral outline `#E2E8F0`
+- Responsive breakpoints for mobile, tablet, and desktop
+- Desktop header/navigation; mobile bottom navigation
+- MD3 light/dark theme overrides
+- Shared `MarketplaceHeader` and `ListingCard` components
+
+## Design refinement checkpoint (2026-11-29)
+
+- P04/P06/P08 remain IN_PROGRESS. Catalog filters and pagination use existing domain use cases. Listing cards use actual images and favorite mutations. Inventory and purchase requests now have working filters. Chat merges history, send acknowledgments and Realtime events by message ID.
+- The Stitch HTML includes example escrow, delivery guarantees, price alerts and demo metrics. Those features and claims are outside the MVP defined in PROJECT_SPEC.md.
+- Continue with the desktop inventory table and chat sidebar, then the listing editor, profile/settings and remaining screen-level visual comparisons. Verify those screens on desktop, mobile web and native with authenticated sessions. Hosted Auth and Edge availability still require live verification per the existing blockers.
+- No commit for this increment. The edited app files already contained local changes before refinement and should be reviewed with those changes in mind.
 
 ## CAP Criteria Verification
 
@@ -78,6 +108,7 @@
 | Fix duplicate image preview keys (2026-11-28) | PASS | `ListingEditor` assigns unique sequential keys to newly picked files and index-qualified keys to stored images; typecheck/lint/arch PASS, Vitest 13 files/34 tests PASS, web export PASS |
 | Fix `FORBIDDEN_IMAGE_PATH` on Web sell (2026-11-28) | PASS | Root cause: `data:` image URI incorrectly treated as remote and attached during draft creation. Draft now creates listing first; upload uses owner/listing/timestamp-index path; `update()` attaches uploaded paths afterward. Repository test verifies full create→upload→attach ordering and error diagnostics include Supabase message plus storagePath. Typecheck/lint/arch PASS, Vitest 13 files/36 tests PASS, web export PASS |
 | Pending moderation, listing thumbnails, and seller revenue (2026-11-28) | PASS (local) | Added migration for pending status/admin approve-reject, guarded status transitions, atomic accepted sale with competing-request rejection and price snapshot, seller revenue RPC, and admin image RLS; UI lists pending first and adds seller image/status/revenue cards. Local typecheck/lint/arch PASS (111 modules/314 dependencies), Vitest 15 files/41 tests PASS, web export PASS. SQL migration/PgTAP not run against hosted DB |
+| Expo iPhone Metro timeout / compatible modules (2026-11-28) | IN_PROGRESS | Updated `expo-image`/`expo-image-picker` to Expo CLI recommended versions; `expo install --check` PASS. Added `start:tunnel` and README instructions. Metro LAN responds `/status` HTTP 200 at `192.168.2.120:8081`; tunnel failed because ngrok timed out, so actual iPhone launch remains unverified |
 | New Supabase listing/chat migration | IN_PROGRESS | Migration added with explicit grants, participant/listing checks, and Realtime publication membership; not applied because Supabase CLI/DB access is unavailable |
 | `test:web:e2e` | PASS | `.\node_modules\.bin\playwright.cmd test --workers=1`; 6 desktop/mobile guest catalog, sign-in deep-link and persistent-tab checks |
 | Supabase publishable credential | PASS | `/auth/v1/settings` returned success |
@@ -120,3 +151,34 @@
 - Edge Function endpoint returns HTTP 404. Deploy `ai-listing-suggestion` and configure server-side `AI_PROVIDER_BASE_URL`, `AI_MODEL`, `AI_API_KEY`; native Gemini provider direct stream alone is not CAP-02 acceptance.
 - Need authenticated live RLS, Storage upload, favorites, chat, and purchase-request tests after Auth is fixed.
 - Need Android/iOS device or emulator for native smoke/offline tests and device profiler. Local debug JKS is not a release key; signed Android needs production secrets, and iOS needs Apple Developer credentials.
+
+## Sửa bố cục, đăng tin, doanh thu và AI (2026-11-29)
+
+| Phase | Status | Evidence | Next action |
+|---|---|---|---|
+| P04 | BLOCKED_EXTERNAL | Hosted listing submission rejected the pending status against listings_status_check. The editor now reuses the saved draft and attached images for retries and supports submitting an existing draft. | Apply the pending moderation migration to hosted Supabase and verify authenticated submission. |
+| P06 | BLOCKED_EXTERNAL | Hosted revenue RPC returned HTTP 404 PGRST202. Revenue is an authenticated aggregate of purchase_requests.sale_price and does not require a separate table. | Apply the migration and verify totals from accepted and completed sales for the seller. |
+| P07 | BLOCKED_EXTERNAL | Direct provider SSE returned HTTP 200 with 12 SSE records. Hosted Edge preflight returned HTTP 404. The CLI returned AccessTokenRequiredError. | Authenticate the CLI, deploy ai-listing-suggestion, configure the three AI secrets server-side and verify the signed-in UI stream. |
+| P08 | IN_PROGRESS | Favorite cards retain grid sizing with one item, seller listing rows use desktop columns, and listing editor uses a narrower form. | Verify native layouts and signed-in web cases. |
+
+Migration: supabase/migrations/20261128153000_pending_moderation_and_sales_revenue.sql. It adds the pending status, captures sale_price and creates get_seller_revenue(). Review the hosted migration history before applying missing migrations. The AI provider credential is separate from Supabase deployment authentication.
+
+### Hosted moderation/revenue migration retry (2026-11-29)
+
+P04/P06 hosted schema verification passed. The SQL Editor attempt rolled back because the existing purchase request transition trigger rejected the historical price update. The corrected migration was applied directly to production in one transaction. Read-only verification confirmed that pending is allowed, the transition trigger is enabled, one finalized order has a price, none lack a price, and only the authenticated application role can execute the revenue RPC among the two application roles checked. Authenticated browser flows and migration history reconciliation remain pending.
+
+### Hosted AI deployment (2026-11-29)
+
+Deployed ai-listing-suggestion to ReMarket production. Confirmed OPTIONS HTTP 204 and POST without a session HTTP 401 from the handler. Set AI_MODEL and AI_PROVIDER_BASE_URL remotely. P07 remains BLOCKED_EXTERNAL until a replacement AI_API_KEY is saved in Edge Function Secrets and the signed-in app stream is verified.
+
+### Hosted AI smoke test (2026-11-29)
+
+Supabase lists all three AI secrets by name. Demo seller sign-in returned HTTP 200. The authenticated production Edge Function returned HTTP 200 with four SSE delta events using the configured Gemini provider. Two SSE client unit tests passed. This verifies the hosted API stream; browser rendering, cancellation and native acceptance were not exercised.
+
+### Admin and purchase-request action rendering (2026-11-29)
+
+P08: replaced Fragment children of Paper Card.Actions with direct conditional Buttons on /admin and /requests. Chromium at localhost:8081 used real admin sign-in and a pending-listing fixture to verify the approval button opens its confirmation dialog without a Fragment console error. No moderation write was made. Lint (one pre-existing warning), typecheck and 42 Vitest tests passed. The two route files already contained working-tree edits, so no mixed commit was created.
+
+### AI product-photo description (2026-11-29)
+
+P07: authenticated Gemini streaming accepts the first newly selected JPEG, PNG or WebP photo (up to 5 MB), with optional text. The listing editor previews an editable description and applies it only when requested. The model is instructed to describe visible condition and disclose details that require inspection. Production HTTP checks identified a laptop and phone from image-only requests. At localhost:8081, Chromium authenticated as the demo seller, uploaded the laptop photo without entering a title, received seven SSE deltas, and applied the Vietnamese suggestion to the description. Lint, typecheck, architecture, 42 Vitest tests, targeted image payload test and Deno check passed. Existing stored photos require adding a new photo to analyze; native image streaming was not exercised.

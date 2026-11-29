@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { usePathname, useRouter } from 'expo-router';
 import { Heart, Home, MessageSquare, PlusCircle, User } from 'lucide-react-native';
 import { Text, useTheme } from 'react-native-paper';
@@ -17,8 +17,9 @@ export function PersistentBottomBar() {
   const router = useRouter();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
 
-  if (pathname.startsWith('/auth/')) return null;
+  if (pathname.startsWith('/auth/') || width >= 1024) return null;
 
   const activeTab = pathname === '/' || pathname === '/home'
     ? '/home'
